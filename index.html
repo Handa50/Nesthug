@@ -143,9 +143,23 @@ nl:{u:[U(VB,"Eten|Comer;Drinken|Beber;Spreken|Hablar;Slapen|Dormir;Schrijven|Esc
 };
 for(const k in EXTRA2)D[k].u.push(...EXTRA2[k].u);
 
+/* ===== MÁS UNIDADES (EXTRA3) ===== */
+const PF=["Profesiones","💼"],DP=["Deportes","⚽"],EM=["Emociones","😊"],NB=["Números II","🔟"],DS=["Días","📅"],ES=["Estaciones","🍂"],FV=["Frutas y verduras","🥕"],RS=["Restaurante","🍽️"];
+const EXTRA3={
+en:{u:[U(PF,"Doctor|Médico;Teacher|Profesor;Cook|Cocinero;Police officer|Policía;Firefighter|Bombero;Lawyer|Abogado"),U(DP,"Football|Fútbol;Basketball|Baloncesto;Swimming|Natación;Ball|Balón;Team|Equipo;Match|Partido"),U(EM,"Happy|Feliz;Sad|Triste;Angry|Enfadado;Tired|Cansado;Fear|Miedo;Love|Amor"),U(NB,"Seven|Siete;Eight|Ocho;Nine|Nueve;Ten|Diez;Twenty|Veinte;Hundred|Cien"),U(DS,"Monday|Lunes;Tuesday|Martes;Wednesday|Miércoles;Thursday|Jueves;Friday|Viernes;Saturday|Sábado;Sunday|Domingo"),U(ES,"Spring|Primavera;Summer|Verano;Autumn|Otoño;Winter|Invierno;Year|Año;Hour|Hora"),U(FV,"Orange|Naranja;Banana|Plátano;Grape|Uva;Strawberry|Fresa;Potato|Patata;Carrot|Zanahoria"),U(RS,"Coffee|Café;Tea|Té;Beer|Cerveza;Wine|Vino;Bill|Cuenta;Waiter|Camarero")]},
+fr:{u:[U(PF,"Médecin|Médico;Professeur|Profesor;Cuisinier|Cocinero;Policier|Policía;Pompier|Bombero;Avocat|Abogado"),U(DP,"Football|Fútbol;Basket|Baloncesto;Natation|Natación;Ballon|Balón;Équipe|Equipo;Match|Partido"),U(EM,"Heureux|Feliz;Fâché|Enfadado;Fatigué|Cansado;Peur|Miedo;Amour|Amor;Rire|Reír"),U(NB,"Sept|Siete;Huit|Ocho;Neuf|Nueve;Dix|Diez;Vingt|Veinte;Cent|Cien"),U(DS,"Lundi|Lunes;Mardi|Martes;Mercredi|Miércoles;Jeudi|Jueves;Vendredi|Viernes;Samedi|Sábado;Dimanche|Domingo"),U(ES,"Printemps|Primavera;Été|Verano;Automne|Otoño;Hiver|Invierno;An|Año;Heure|Hora"),U(FV,"Orange|Naranja;Banane|Plátano;Raisin|Uva;Fraise|Fresa;Pomme de terre|Patata;Carotte|Zanahoria"),U(RS,"Thé|Té;Bière|Cerveza;Vin|Vino;Addition|Cuenta;Serveur|Camarero;Jus|Zumo")]},
+de:{u:[U(PF,"Arzt|Médico;Lehrer|Profesor;Koch|Cocinero;Polizist|Policía;Feuerwehrmann|Bombero;Anwalt|Abogado"),U(DP,"Basketball|Baloncesto;Schwimmen|Natación;Ball|Balón;Mannschaft|Equipo;Spiel|Partido;Sport|Deporte"),U(EM,"Glücklich|Feliz;Traurig|Triste;Wütend|Enfadado;Müde|Cansado;Angst|Miedo;Liebe|Amor"),U(NB,"Sieben|Siete;Acht|Ocho;Neun|Nueve;Zehn|Diez;Zwanzig|Veinte;Hundert|Cien"),U(DS,"Montag|Lunes;Dienstag|Martes;Mittwoch|Miércoles;Donnerstag|Jueves;Freitag|Viernes;Samstag|Sábado;Sonntag|Domingo"),U(ES,"Frühling|Primavera;Sommer|Verano;Herbst|Otoño;Winter|Invierno;Jahr|Año;Stunde|Hora"),U(FV,"Orange|Naranja;Banane|Plátano;Traube|Uva;Erdbeere|Fresa;Kartoffel|Patata;Karotte|Zanahoria"),U(RS,"Kaffee|Café;Tee|Té;Bier|Cerveza;Wein|Vino;Rechnung|Cuenta;Kellner|Camarero")]},
+it:{u:[U(PF,"Medico|Médico;Insegnante|Profesor;Cuoco|Cocinero;Poliziotto|Policía;Pompiere|Bombero;Avvocato|Abogado"),U(DP,"Calcio|Fútbol;Pallacanestro|Baloncesto;Nuoto|Natación;Palla|Balón;Squadra|Equipo;Partita|Partido"),U(EM,"Felice|Feliz;Arrabbiato|Enfadado;Stanco|Cansado;Paura|Miedo;Amore|Amor;Gioia|Alegría"),U(NB,"Otto|Ocho;Nove|Nueve;Dieci|Diez;Venti|Veinte;Cento|Cien;Mille|Mil"),U(DS,"Lunedì|Lunes;Martedì|Martes;Mercoledì|Miércoles;Giovedì|Jueves;Venerdì|Viernes;Sabato|Sábado;Domenica|Domingo"),U(ES,"Estate|Verano;Autunno|Otoño;Inverno|Invierno;Anno|Año;Ora|Hora;Mese|Mes"),U(FV,"Arancia|Naranja;Banana|Plátano;Fragola|Fresa;Carota|Zanahoria;Pomodoro|Tomate;Limone|Limón"),U(RS,"Caffè|Café;Tè|Té;Birra|Cerveza;Conto|Cuenta;Cameriere|Camarero;Succo|Zumo")]},
+pt:{u:[U(PF,"Professor|Profesor;Cozinheiro|Cocinero;Policial|Policía;Bombeiro|Bombero;Advogado|Abogado;Motorista|Conductor"),U(DP,"Futebol|Fútbol;Basquete|Baloncesto;Natação|Natación;Bola|Balón;Equipe|Equipo;Jogo|Partido"),U(EM,"Bravo|Enfadado;Medo|Miedo;Saudade|Nostalgia;Sorriso|Sonrisa;Riso|Risa;Choro|Llanto"),U(NB,"Oito|Ocho;Nove|Nueve;Dez|Diez;Vinte|Veinte;Cem|Cien;Onze|Once"),U(DS,"Segunda|Lunes;Terça|Martes;Quarta|Miércoles;Quinta|Jueves;Sexta|Viernes"),U(ES,"Verão|Verano;Outono|Otoño;Inverno|Invierno;Ano|Año;Tempo|Tiempo"),U(FV,"Laranja|Naranja;Morango|Fresa;Batata|Patata;Cenoura|Zanahoria;Limão|Limón;Abacaxi|Piña"),U(RS,"Chá|Té;Cerveja|Cerveza;Vinho|Vino;Conta|Cuenta;Garçom|Camarero;Suco|Zumo")]},
+ca:{u:[U(PF,"Metge|Médico;Mestre|Maestro;Cuiner|Cocinero;Bomber|Bombero;Advocat|Abogado;Pagès|Campesino"),U(DP,"Bàsquet|Baloncesto;Natació|Natación;Pilota|Balón;Equip|Equipo;Partit|Partido;Esport|Deporte"),U(EM,"Feliç|Feliz;Trist|Triste;Enfadat|Enfadado;Cansat|Cansado;Por|Miedo;Riure|Reír"),U(NB,"Nou|Nueve;Deu|Diez;Vint|Veinte;Cent|Cien;Onze|Once;Dotze|Doce"),U(DS,"Dilluns|Lunes;Dimarts|Martes;Dimecres|Miércoles;Dijous|Jueves;Divendres|Viernes;Dissabte|Sábado;Diumenge|Domingo"),U(ES,"Estiu|Verano;Tardor|Otoño;Hivern|Invierno;Any|Año;Temps|Tiempo"),U(FV,"Taronja|Naranja;Plàtan|Plátano;Raïm|Uva;Maduixa|Fresa;Pastanaga|Zanahoria;Albergínia|Berenjena"),U(RS,"Cafè|Café;Cervesa|Cerveza;Vi|Vino;Compte|Cuenta;Cambrer|Camarero;Suc|Zumo")]},
+eu:{u:[U(PF,"Medikua|Médico;Irakaslea|Profesor;Sukaldaria|Cocinero;Polizia|Policía;Suhiltzailea|Bombero;Abokatua|Abogado"),U(DP,"Futbola|Fútbol;Saskibaloia|Baloncesto;Igeriketa|Natación;Pilota|Balón;Taldea|Equipo;Partida|Partido"),U(EM,"Pozik|Feliz;Haserre|Enfadado;Nekatuta|Cansado;Beldurra|Miedo;Maitasuna|Amor;Tristea|Tristeza"),U(NB,"Zazpi|Siete;Zortzi|Ocho;Bederatzi|Nueve;Hamar|Diez;Hogei|Veinte;Ehun|Cien"),U(DS,"Astelehena|Lunes;Asteartea|Martes;Asteazkena|Miércoles;Osteguna|Jueves;Ostirala|Viernes;Larunbata|Sábado;Igandea|Domingo"),U(ES,"Udaberria|Primavera;Uda|Verano;Udazkena|Otoño;Negua|Invierno;Urtea|Año;Ordua|Hora"),U(FV,"Laranja|Naranja;Platanoa|Plátano;Mahatsa|Uva;Marrubia|Fresa;Azenarioa|Zanahoria;Limoia|Limón"),U(RS,"Kafea|Café;Tea|Té;Garagardoa|Cerveza;Ardoa|Vino;Kontua|Cuenta;Zerbitzaria|Camarero")]},
+nl:{u:[U(PF,"Arts|Médico;Leraar|Profesor;Kok|Cocinero;Politieagent|Policía;Brandweerman|Bombero;Advocaat|Abogado"),U(DP,"Voetbal|Fútbol;Basketbal|Baloncesto;Zwemmen|Natación;Bal|Balón;Team|Equipo;Wedstrijd|Partido"),U(EM,"Blij|Feliz;Verdrietig|Triste;Boos|Enfadado;Moe|Cansado;Angst|Miedo;Liefde|Amor"),U(NB,"Zeven|Siete;Acht|Ocho;Negen|Nueve;Tien|Diez;Twintig|Veinte;Honderd|Cien"),U(DS,"Maandag|Lunes;Dinsdag|Martes;Woensdag|Miércoles;Donderdag|Jueves;Vrijdag|Viernes;Zaterdag|Sábado;Zondag|Domingo"),U(ES,"Lente|Primavera;Zomer|Verano;Herfst|Otoño;Winter|Invierno;Jaar|Año;Uur|Hora"),U(FV,"Sinaasappel|Naranja;Banaan|Plátano;Druif|Uva;Aardbei|Fresa;Aardappel|Patata;Wortel|Zanahoria"),U(RS,"Koffie|Café;Thee|Té;Bier|Cerveza;Wijn|Vino;Rekening|Cuenta;Ober|Camarero")]}
+};
+for(const k in EXTRA3)D[k].u.push(...EXTRA3[k].u);
+
 /* ===== UTILIDADES ===== */
 const K="lingonest2",$=i=>document.getElementById(i);
-let S={lang:"en",xp:0,streak:0,last:"",day:"",dxp:0,done:{}},LS,chk;
+let S={lang:"en",xp:0,streak:0,last:"",day:"",dxp:0,done:{},fails:{}},LS,chk;
 try{Object.assign(S,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const today=()=>new Date().toDateString(),yday=()=>new Date(Date.now()-864e5).toDateString();
@@ -163,20 +177,20 @@ let ac;const beep=(f,d=.12)=>{try{ac=ac||new AudioContext();const o=ac.createOsc
 /* ===== INICIO ===== */
 function home(){
   show("home");if(S.day!==today()){S.day=today();S.dxp=0}
-  const dn=S.done[S.lang]||{},g=Math.min(S.dxp,50);
+  const dn=S.done[S.lang]||{},g=Math.min(S.dxp,50),nf=Object.keys(S.fails[S.lang]||{}).length;
   $("home").innerHTML=`<div class="top"><div class="logo">🪺 Nesthug</div><div class="stats"><span>🔥 ${S.streak}</span><span>⭐ ${S.xp}</span></div></div>
   <div class="langs">${Object.keys(D).map(k=>`<button class="chip ${k===S.lang?"on":""}" data-l="${k}">${D[k].f} ${D[k].n}</button>`).join("")}</div>
   <div class="card"><b>Nivel ${Math.floor(S.xp/100)+1}</b> · Meta diaria: ${g}/50 XP<div class="bar"><i style="width:${g*2}%"></i></div></div>
-  ${L().u.map((u,i)=>{const open=i<2||dn[i-2]!==undefined;return `<button class="unit" ${open?"":"disabled"} data-i="${i}"><span class="ic">${open?u[1]:"🔒"}</span><span><b>${u[0]}</b><br><small>${dn[i]!==undefined?stars(dn[i])+" · "+dn[i]+"%":open?"Empezar":"Completa la anterior"}</small></span></button>`}).join("")}
+  <button class="unit" id="pr"><span class="ic">🎲</span><span><b>Práctica libre</b><br><small>8 ejercicios al azar con todo el vocabulario</small></span></button>${nf?`<button class="unit" id="rf"><span class="ic">🔁</span><span><b>Repasar fallos</b><br><small>${nf} palabra(s) por repasar</small></span></button>`:""}${L().u.map((u,i)=>{const open=i<2||dn[i-2]!==undefined;return `<button class="unit" ${open?"":"disabled"} data-i="${i}"><span class="ic">${open?u[1]:"🔒"}</span><span><b>${u[0]}</b><br><small>${dn[i]!==undefined?stars(dn[i])+" · "+dn[i]+"%":open?"Empezar":"Completa la anterior"}</small></span></button>`}).join("")}
   <button class="btn sec" id="rs">Reiniciar progreso</button>`;
   document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();home()});
-  document.querySelectorAll(".unit").forEach(b=>b.onclick=()=>start(+b.dataset.i));
-  $("rs").onclick=()=>{if(confirm("¿Borrar todo tu progreso?")){S={lang:S.lang,xp:0,streak:0,last:"",day:"",dxp:0,done:{}};save();home()}};
+  document.querySelectorAll(".unit").forEach(b=>b.onclick=()=>start(+b.dataset.i));$("pr").onclick=()=>start(-1);if($("rf"))$("rf").onclick=()=>start(-2);
+  $("rs").onclick=()=>{if(confirm("¿Borrar todo tu progreso?")){S={lang:S.lang,xp:0,streak:0,last:"",day:"",dxp:0,done:{},fails:{}};save();home()}};
 }
 
 /* ===== LECCIÓN ===== */
 function build(ui){
-  const ps=pairs(L().u[ui][2]),pool=L().u.flatMap(u=>pairs(u[2]));
+  const pool=L().u.flatMap(u=>pairs(u[2])),ps=ui===-2?sh(Object.keys(S.fails[S.lang]||{})).slice(0,8).map(x=>x.split("|")):ui<0?sh(pool).slice(0,8):pairs(L().u[ui][2]);
   const dis=(a,i)=>sh([...new Set(pool.map(p=>p[i]))].filter(x=>x!==a)).slice(0,3);
   const q=[{k:"match",p:sh(ps).slice(0,4)}];
   sh(ps).forEach(([t,s])=>{
@@ -185,7 +199,7 @@ function build(ui){
     :k==="pick2"?{k:"pick",q:"¿Cómo se dice?",big:s,a:t,o:sh([t,...dis(t,0)])}
     :k==="listen"?{k:"pick",q:"Escucha y elige el significado",say:t,a:s,auto:1,o:sh([s,...dis(s,1)])}
     :k==="tr"?(Math.random()<.5?{k:"tr",q:"Escríbelo en español",big:t,say:t,a:s}:{k:"tr",q:"Escríbelo en "+L().n.toLowerCase(),big:s,a:t})
-    :{k:"order",s,t});
+    :{k:"order",s,t});q[q.length-1].p=[t,s];
   });
   return q;
 }
@@ -241,8 +255,8 @@ $("go").onclick=()=>{
   if(LS.done){if(LS.h<=0)return fin(true);LS.k++;return next()}
   const r=chk(),e=LS.e;LS.done=true;
   document.querySelectorAll("#area .opt,#area .w,#area input").forEach(b=>b.disabled=true);
-  if(r.ok){LS.ok++;LS.gain+=10;xp(10);beep(660)}
-  else{if(e.k!=="match"){LS.h--;LS.errs++;if(!e.r)LS.q.push({...e,r:1})}beep(200,.25)}
+  if(r.ok){LS.ok++;LS.gain+=10;xp(10);beep(660);if(!e.r&&e.p&&S.fails[S.lang])delete S.fails[S.lang][e.p.join("|")]}
+  else{if(e.k!=="match"){LS.h--;LS.errs++;if(!e.r)LS.q.push({...e,r:1});if(e.p){(S.fails[S.lang]=S.fails[S.lang]||{})[e.p.join("|")]=1;save()}}beep(200,.25)}
   $("hearts").textContent="❤️ "+LS.h;
   $("fb").className="fb "+(r.ok?"ok":"no");
   $("fb").innerHTML=r.ok?"✅ ¡Correcto! +10 XP":(r.right?"❌ Respuesta correcta: <b>"+r.right+"</b>":"💔 Te quedaste sin vidas");
@@ -256,7 +270,7 @@ function fin(failed){
   const acc=Math.round(LS.ok/(LS.ok+LS.errs)*100),bonus=LS.errs===0?20:0;
   if(bonus){xp(bonus);LS.gain+=bonus}
   if(S.last!==today()){S.streak=S.last===yday()?S.streak+1:1;S.last=today()}
-  const d=S.done[S.lang]=S.done[S.lang]||{};d[LS.ui]=Math.max(d[LS.ui]||0,acc);save();
+  const d=S.done[S.lang]=S.done[S.lang]||{};if(LS.ui>=0)d[LS.ui]=Math.max(d[LS.ui]||0,acc);save();
   $("end").innerHTML=`<div class="end"><div class="big">🎉</div><h2>¡Lección completada!</h2><p>${stars(acc)} · ${acc}% de acierto · +${LS.gain} XP${bonus?" (incluye bonus perfecto)":""}<br>🔥 Racha: ${S.streak} día(s)</p><button class="btn" id="b">Continuar</button></div>`;
   $("b").onclick=home;
 }
