@@ -96,6 +96,37 @@ pt:{n:"Portugués",f:"🇧🇷",v:"pt-BR",u:[
 ["Frases","💬","Estou com fome|Tengo hambre;Onde fica o banheiro?|¿Dónde está el baño?;Quanto custa?|¿Cuánto cuesta?;Não entendo|No entiendo;Prazer|Encantado;Eu amo você|Te quiero"]]}
 };
 
+/* ===== MÁS CONTENIDO =====
+   Unidades nuevas para los idiomas anteriores y 3 idiomas nuevos. Misma estructura que arriba:
+   si el idioma ya existe en D, sus unidades se añaden al final; si no, se crea. */
+const N=["Números","🔢"],C=["Colores","🎨"],F=["Familia","👪"],V=["Ciudad","🏙️"],U=(h,s)=>[...h,s];
+const EXTRA={
+en:{u:[U(N,"One|Uno;Two|Dos;Three|Tres;Four|Cuatro;Five|Cinco;Six|Seis"),U(C,"Red|Rojo;Blue|Azul;Green|Verde;Yellow|Amarillo;Black|Negro;White|Blanco"),U(F,"Mother|Madre;Father|Padre;Brother|Hermano;Sister|Hermana;Grandfather|Abuelo;Friend|Amigo"),U(V,"House|Casa;Street|Calle;Shop|Tienda;School|Escuela;Beach|Playa;Car|Coche")]},
+fr:{u:[U(N,"Un|Uno;Deux|Dos;Trois|Tres;Quatre|Cuatro;Cinq|Cinco;Six|Seis"),U(C,"Rouge|Rojo;Bleu|Azul;Vert|Verde;Jaune|Amarillo;Noir|Negro;Blanc|Blanco"),U(F,"Mère|Madre;Père|Padre;Frère|Hermano;Fille|Hija;Ami|Amigo;Famille|Familia"),U(V,"Maison|Casa;Rue|Calle;Magasin|Tienda;École|Escuela;Plage|Playa;Voiture|Coche")]},
+de:{u:[U(N,"Eins|Uno;Zwei|Dos;Drei|Tres;Vier|Cuatro;Fünf|Cinco;Sechs|Seis"),U(C,"Rot|Rojo;Blau|Azul;Grün|Verde;Gelb|Amarillo;Schwarz|Negro;Braun|Marrón"),U(F,"Mutter|Madre;Vater|Padre;Bruder|Hermano;Schwester|Hermana;Freund|Amigo;Familie|Familia"),U(V,"Haus|Casa;Geschäft|Tienda;Schule|Escuela;Strand|Playa;Auto|Coche;Stadt|Ciudad")]},
+it:{u:[U(N,"Due|Dos;Tre|Tres;Quattro|Cuatro;Cinque|Cinco;Sei|Seis;Sette|Siete"),U(C,"Rosso|Rojo;Blu|Azul;Giallo|Amarillo;Nero|Negro;Bianco|Blanco;Arancione|Naranja"),U(F,"Fratello|Hermano;Sorella|Hermana;Nonno|Abuelo;Nonna|Abuela;Amico|Amigo;Famiglia|Familia"),U(V,"Strada|Calle;Negozio|Tienda;Scuola|Escuela;Spiaggia|Playa;Macchina|Coche;Città|Ciudad")]},
+pt:{u:[U(N,"Um|Uno;Dois|Dos;Três|Tres;Quatro|Cuatro;Sete|Siete;Oito|Ocho"),U(C,"Vermelho|Rojo;Amarelo|Amarillo;Preto|Negro;Branco|Blanco;Laranja|Naranja;Roxo|Morado"),U(F,"Mãe|Madre;Pai|Padre;Irmão|Hermano;Irmã|Hermana;Avô|Abuelo;Filho|Hijo"),U(V,"Rua|Calle;Loja|Tienda;Escola|Escuela;Praia|Playa;Carro|Coche;Cidade|Ciudad")]},
+ca:{n:"Catalán",f:"🍅",v:"ca-ES",u:[
+["Saludos","👋","Bon dia|Buenos días;Adéu|Adiós;Gràcies|Gracias;Si us plau|Por favor;Bona nit|Buenas noches;Perdó|Perdón"],
+["Comida","🍎","Poma|Manzana;Aigua|Agua;Pa|Pan;Llet|Leche;Formatge|Queso;Peix|Pescado"],
+["Animales","🐶","Gos|Perro;Ocell|Pájaro;Cavall|Caballo;Ovella|Oveja;Conill|Conejo;Porc|Cerdo"],
+["Frases","💬","Tinc gana|Tengo hambre;On és el lavabo?|¿Dónde está el baño?;Quant costa?|¿Cuánto cuesta?;No ho entenc|No entiendo;Encantat|Encantado;T'estimo|Te quiero"],
+U(N,"Un|Uno;Quatre|Cuatro;Cinc|Cinco;Sis|Seis;Set|Siete;Vuit|Ocho"),U(C,"Vermell|Rojo;Blau|Azul;Groc|Amarillo;Negre|Negro;Blanc|Blanco;Taronja|Naranja"),U(F,"Mare|Madre;Pare|Padre;Germà|Hermano;Germana|Hermana;Avi|Abuelo;Amic|Amigo"),U(V,"Carrer|Calle;Botiga|Tienda;Escola|Escuela;Platja|Playa;Cotxe|Coche;Ciutat|Ciudad")]},
+eu:{n:"Euskera",f:"⛰️",v:"eu-ES",u:[
+["Saludos","👋","Kaixo|Hola;Agur|Adiós;Eskerrik asko|Gracias;Mesedez|Por favor;Gabon|Buenas noches;Egun on|Buenos días"],
+["Comida","🍎","Sagarra|Manzana;Ura|Agua;Ogia|Pan;Esnea|Leche;Gazta|Queso;Arraina|Pescado"],
+["Animales","🐶","Txakurra|Perro;Katua|Gato;Txoria|Pájaro;Zaldia|Caballo;Behia|Vaca;Untxia|Conejo"],
+["Frases","💬","Gose naiz|Tengo hambre;Non dago komuna?|¿Dónde está el baño?;Zenbat balio du?|¿Cuánto cuesta?;Ez dut ulertzen|No entiendo;Pozten naiz zu ezagutzeaz|Encantado de conocerte;Maite zaitut|Te quiero"],
+U(N,"Bat|Uno;Bi|Dos;Hiru|Tres;Lau|Cuatro;Bost|Cinco;Sei|Seis"),U(C,"Gorria|Rojo;Urdina|Azul;Horia|Amarillo;Beltza|Negro;Zuria|Blanco;Berdea|Verde"),U(F,"Ama|Madre;Aita|Padre;Aitona|Abuelo;Amona|Abuela;Lagun|Amigo;Seme|Hijo"),U(V,"Etxea|Casa;Kalea|Calle;Denda|Tienda;Eskola|Escuela;Hondartza|Playa;Autoa|Coche")]},
+nl:{n:"Neerlandés",f:"🇳🇱",v:"nl-NL",u:[
+["Saludos","👋","Hallo|Hola;Tot ziens|Adiós;Dank je|Gracias;Alsjeblieft|Por favor;Goedenacht|Buenas noches;Goedemorgen|Buenos días"],
+["Comida","🍎","Appel|Manzana;Water|Agua;Brood|Pan;Melk|Leche;Kaas|Queso;Vis|Pescado"],
+["Animales","🐶","Hond|Perro;Kat|Gato;Vogel|Pájaro;Paard|Caballo;Koe|Vaca;Konijn|Conejo"],
+["Frases","💬","Ik heb honger|Tengo hambre;Waar is het toilet?|¿Dónde está el baño?;Hoeveel kost het?|¿Cuánto cuesta?;Ik begrijp het niet|No entiendo;Aangenaam|Encantado;Ik hou van je|Te quiero"],
+U(N,"Een|Uno;Twee|Dos;Drie|Tres;Vier|Cuatro;Vijf|Cinco;Zes|Seis"),U(C,"Rood|Rojo;Blauw|Azul;Groen|Verde;Geel|Amarillo;Zwart|Negro;Wit|Blanco"),U(F,"Moeder|Madre;Vader|Padre;Broer|Hermano;Zus|Hermana;Opa|Abuelo;Vriend|Amigo"),U(V,"Huis|Casa;Straat|Calle;Winkel|Tienda;School|Escuela;Strand|Playa;Auto|Coche")]}
+};
+for(const k in EXTRA)D[k]?D[k].u.push(...EXTRA[k].u):D[k]=EXTRA[k];
+
 /* ===== UTILIDADES ===== */
 const K="lingonest2",$=i=>document.getElementById(i);
 let S={lang:"en",xp:0,streak:0,last:"",day:"",dxp:0,done:{}},LS,chk;
