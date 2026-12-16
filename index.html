@@ -1,280 +1,300 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<title>Nesthug – aprende idiomas</title>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7c4dff">
+<title>Nesthug</title>
 <style>
-:root{--bg:#faf8ff;--card:#fff;--text:#2b2340;--muted:#7a7194;--p:#7c4dff;--pd:#5b34d6;--ok:#2fbf71;--bad:#ef4f5f;--line:#e4def5}
-@media(prefers-color-scheme:dark){:root{--bg:#171327;--card:#221c3a;--text:#f1ecff;--muted:#a79fc4;--line:#363052}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:560px;margin:0 auto;padding:16px}
-button{font:inherit;color:inherit;cursor:pointer}
-.top,.hdr{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-.logo{font-weight:800;font-size:20px;color:var(--p)}
-.stats{display:flex;gap:12px;font-weight:700}
-.langs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
-.chip{padding:8px 14px;border:2px solid var(--line);border-radius:20px;background:var(--card);white-space:nowrap}
-.chip.on{border-color:var(--p);background:var(--p);color:#fff}
-.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-.bar{height:14px;background:var(--line);border-radius:8px;overflow:hidden;flex:1;margin-top:8px}
-.hdr .bar{margin:0}
-.bar i{display:block;height:100%;width:0;background:var(--p);transition:width .3s}
-.unit{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;padding:14px;margin-bottom:12px}
-.unit:hover:not(:disabled){border-color:var(--p)}
-.unit:disabled{opacity:.5;cursor:default}
-.unit .ic{font-size:28px;width:54px;height:54px;border-radius:50%;background:var(--bg);display:grid;place-items:center;border:2px solid var(--line)}
-.unit small{color:var(--muted)}
-.q{font-size:20px;font-weight:700;margin:22px 0 14px}
-.big{font-size:30px;font-weight:800;margin:6px 0 16px;display:flex;align-items:center;gap:12px}
-.spk{border:2px solid var(--line);background:var(--card);border-radius:50%;width:46px;height:46px;font-size:20px}
-.opts,.mt>div{display:grid;gap:10px;align-content:start}
-.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opt,.w{padding:13px;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;background:var(--card);font-size:17px;text-align:left}
-.opt:hover:not(:disabled){border-color:var(--p)}
-.opt.sel{border-color:var(--p);background:color-mix(in srgb,var(--p) 14%,var(--card))}
-.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--card))}
-.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 20%,var(--card))}
-.ans,.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:8px 0}
-.ans{border-bottom:2px solid var(--line);margin-bottom:12px}
-.w{padding:9px 13px;border-radius:12px}
+:root{--bg:#faf8ff;--card:#fff;--text:#2b2340;--muted:#7a7194;--p:#7c4dff;--pd:#5b34d6;--ok:#2fbf71;--bad:#ef4f5f;--line:#e4def5;--soft:#f1ebff}
+@media(prefers-color-scheme:dark){:root{--bg:#171327;--card:#221c3a;--text:#f1ecff;--muted:#a79fc4;--line:#363052;--soft:#30264c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:620px;margin:0 auto;padding:16px;min-height:100vh}
+.top,.hdr{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.logo{font-size:23px;font-weight:900;color:var(--p);letter-spacing:-.7px}.stats{display:flex;gap:12px;font-weight:750;white-space:nowrap}
+h1{font-size:25px;margin:12px 0 5px}h2{font-size:19px;margin:0 0 12px}.muted,small{color:var(--muted)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.langs{display:flex;gap:8px;overflow-x:auto;padding:3px 1px 10px}.chip{padding:9px 13px;border:2px solid var(--line);border-radius:22px;background:var(--card);white-space:nowrap;font-weight:650}.chip.on{border-color:var(--p);background:var(--p);color:white}
+.bar{height:12px;background:var(--line);border-radius:9px;overflow:hidden;flex:1}.bar i{display:block;height:100%;width:0;background:var(--p);transition:width .25s}
+.unit{width:100%;display:flex;align-items:center;gap:13px;text-align:left;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:17px;padding:13px;margin:10px 0;color:var(--text)}
+.unit:hover:not(:disabled),.opt:hover:not(:disabled){border-color:var(--p)}.unit:disabled{opacity:.45;cursor:default}
+.ic{font-size:27px;width:52px;height:52px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}
+.unit strong{display:block;font-size:16px}.unit small{font-size:13px}.unit .rightside{margin-left:auto;text-align:right}
+.btn{width:100%;margin-top:16px;padding:14px;border:0;border-radius:14px;background:var(--p);color:#fff;font-size:17px;font-weight:750;box-shadow:0 4px 0 var(--pd);cursor:pointer}
+.btn:disabled{background:var(--line);box-shadow:none;color:var(--muted);cursor:default}.btn.sec{background:transparent;color:var(--p);box-shadow:none;border:2px solid var(--line)}
+.x{background:none;border:0;font-size:25px;color:var(--muted);cursor:pointer}.hdr .bar{margin:0}
+.q{font-size:19px;font-weight:750;margin:22px 0 12px}.big{font-size:30px;font-weight:850;margin:10px 0 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.spk{border:2px solid var(--line);background:var(--card);border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;color:var(--text)}
+.opts{display:grid;gap:10px}.opt,.word{padding:13px;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;background:var(--card);font-size:17px;text-align:left;color:var(--text);cursor:pointer}
+.opt.sel{border-color:var(--p);background:var(--soft)}.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--card))}
 input.txt{width:100%;padding:14px;font-size:18px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--text)}
-.btn{width:100%;margin-top:18px;padding:14px;border:0;border-radius:14px;background:var(--p);color:#fff;font-size:17px;font-weight:700;box-shadow:0 4px 0 var(--pd)}
-.btn:disabled{background:var(--line);box-shadow:none;color:var(--muted);cursor:default}
-.btn.sec{background:transparent;color:var(--p);box-shadow:none;border:2px solid var(--line)}
-.fb{margin-top:14px;padding:12px;border-radius:12px;font-weight:600}
-.fb.ok{background:color-mix(in srgb,var(--ok) 22%,var(--card))}
-.fb.no{background:color-mix(in srgb,var(--bad) 22%,var(--card))}
-.x{background:none;border:0;font-size:22px;color:var(--muted)}
-.end{text-align:center;padding-top:30px}
-.end .big{justify-content:center;font-size:64px}
-.hidden{display:none}
+.fb{margin-top:14px;padding:12px;border-radius:12px;font-weight:650}.fb.ok{background:color-mix(in srgb,var(--ok) 20%,var(--card))}.fb.no{background:color-mix(in srgb,var(--bad) 18%,var(--card))}
+.end{text-align:center;padding-top:30px}.end .big{justify-content:center;font-size:60px}.hidden{display:none!important}
+.footer{font-size:12px;text-align:center;color:var(--muted);margin:24px 0 8px}
+@media(min-width:560px){.wrap{padding:24px}.opts.two{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div id="home"></div>
+  <div id="home">
+    <div class="top"><div class="logo">🪺 Lingo Nest</div><div class="stats"><span>⭐ <b id="xp">0</b></span><span>🔥 <b id="streak">0</b></span></div></div>
+    <h1>¿Qué idioma quieres aprender?</h1>
+    <p class="muted">Elige un idioma y empieza una pequeña lección.</p>
+    <div class="langs" id="langs"></div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;gap:10px"><b>Objetivo diario</b><span id="dailyText" class="muted">0 / 30 XP</span></div>
+      <div class="bar" style="margin-top:10px"><i id="dailyBar"></i></div>
+    </div>
+    <h2 id="courseTitle">Unidades</h2>
+    <div id="units"></div>
+    <div class="footer">Tu progreso se guarda automáticamente en este dispositivo.</div>
+  </div>
   <div id="lesson" class="hidden">
-    <div class="hdr"><button class="x" id="quit">✕</button><div class="bar"><i id="prog"></i></div><b id="hearts"></b></div>
-    <div id="area"></div>
-    <div id="fb" class="fb hidden"></div>
+    <div class="hdr"><button class="x" id="quit" aria-label="Salir">✕</button><div class="bar"><i id="prog"></i></div><b id="hearts">❤️❤️❤️</b></div>
+    <div id="area"></div><div id="fb" class="fb hidden"></div>
     <button class="btn" id="go" disabled>Comprobar</button>
   </div>
-  <div id="end" class="hidden"></div>
+  <div id="end" class="hidden end"></div>
 </div>
 <script>
-/* ===== CONTENIDO =====
-   Para añadir un idioma: copia un bloque y cambia nombre (n), bandera (f), voz (v) y las unidades.
-   Cada unidad: ["Nombre","emoji","palabra|traducción;palabra|traducción;..."]
-   (mínimo 4 pares por unidad; no uses ";" ni "|" dentro de las palabras) */
+"use strict";
 const D={
 en:{n:"Inglés",f:"🇬🇧",v:"en-GB",u:[
 ["Saludos","👋","Hello|Hola;Goodbye|Adiós;Thank you|Gracias;Please|Por favor;Good night|Buenas noches;Good morning|Buenos días"],
 ["Comida","🍎","Apple|Manzana;Water|Agua;Bread|Pan;Milk|Leche;Cheese|Queso;Fish|Pescado"],
 ["Animales","🐶","Dog|Perro;Cat|Gato;Bird|Pájaro;Horse|Caballo;Cow|Vaca;Rabbit|Conejo"],
-["Frases","💬","I am hungry|Tengo hambre;Where is the bathroom?|¿Dónde está el baño?;How much is it?|¿Cuánto cuesta?;I don't understand|No entiendo;Nice to meet you|Encantado de conocerte;I love you|Te quiero"]]},
+["Números","🔢","One|Uno;Two|Dos;Three|Tres;Four|Cuatro;Five|Cinco;Six|Seis"],
+["Colores","🎨","Red|Rojo;Blue|Azul;Green|Verde;Yellow|Amarillo;Black|Negro;White|Blanco"],
+["Familia","👨‍👩‍👧","Mother|Madre;Father|Padre;Brother|Hermano;Sister|Hermana;Grandfather|Abuelo;Friend|Amigo"],
+["Verbos","🏃","To eat|Comer;To drink|Beber;To speak|Hablar;To sleep|Dormir;To write|Escribir;To read|Leer"],
+["Cuerpo","🧍","Head|Cabeza;Hand|Mano;Eye|Ojo;Mouth|Boca;Foot|Pie;Heart|Corazón"],
+["Tiempo","⏰","Today|Hoy;Tomorrow|Mañana;Yesterday|Ayer;Day|Día;Night|Noche;Week|Semana"],
+["Ropa","👕","Shirt|Camisa;Trousers|Pantalones;Shoes|Zapatos;Hat|Sombrero;Coat|Abrigo;Dress|Vestido"],
+["Casa","🛋️","Table|Mesa;Chair|Silla;Bed|Cama;Door|Puerta;Window|Ventana;Key|Llave"],
+["Naturaleza","🌳","Sun|Sol;Moon|Luna;Tree|Árbol;Flower|Flor;Sea|Mar;Mountain|Montaña"],
+["Viajes","✈️","Train|Tren;Plane|Avión;Bus|Autobús;Ticket|Billete;Suitcase|Maleta;Airport|Aeropuerto"],
+["Preguntas","❓","What|Qué;Who|Quién;Where|Dónde;When|Cuándo;Why|Por qué;How|Cómo"],
+["Deportes","⚽","Football|Fútbol;Basketball|Baloncesto;Swimming|Natación;Ball|Balón;Team|Equipo;Match|Partido"],
+["Emociones","😊","Happy|Feliz;Sad|Triste;Angry|Enfadado;Tired|Cansado;Fear|Miedo;Love|Amor"],
+["Días","📅","Monday|Lunes;Tuesday|Martes;Wednesday|Miércoles;Thursday|Jueves;Friday|Viernes;Saturday|Sábado;Sunday|Domingo"],
+["Restaurante","🍽️","Coffee|Café;Tea|Té;Juice|Zumo;Bill|Cuenta;Waiter|Camarero;Menu|Menú"]
+]},
 fr:{n:"Francés",f:"🇫🇷",v:"fr-FR",u:[
-["Saludos","👋","Salut|Hola;Au revoir|Adiós;Merci|Gracias;S'il vous plaît|Por favor;Bonne nuit|Buenas noches;Bonjour|Buenos días"],
-["Comida","🍎","Pomme|Manzana;Eau|Agua;Pain|Pan;Lait|Leche;Fromage|Queso;Poisson|Pescado"],
+["Saludos","👋","Bonjour|Hola;Au revoir|Adiós;Merci|Gracias;S'il vous plaît|Por favor;Bonne nuit|Buenas noches;Salut|Hola"],
+["Comida","🥖","Pomme|Manzana;Eau|Agua;Pain|Pan;Lait|Leche;Fromage|Queso;Poisson|Pescado"],
 ["Animales","🐶","Chien|Perro;Chat|Gato;Oiseau|Pájaro;Cheval|Caballo;Vache|Vaca;Lapin|Conejo"],
-["Frases","💬","J'ai faim|Tengo hambre;Où sont les toilettes?|¿Dónde está el baño?;Combien ça coûte?|¿Cuánto cuesta?;Je ne comprends pas|No entiendo;Enchanté|Encantado;Je t'aime|Te quiero"]]},
+["Números","🔢","Un|Uno;Deux|Dos;Trois|Tres;Quatre|Cuatro;Cinq|Cinco;Six|Seis"],
+["Colores","🎨","Rouge|Rojo;Bleu|Azul;Vert|Verde;Jaune|Amarillo;Noir|Negro;Blanc|Blanco"],
+["Familia","👨‍👩‍👧","Mère|Madre;Père|Padre;Frère|Hermano;Sœur|Hermana;Grand-père|Abuelo;Ami|Amigo"],
+["Verbos","🏃","Manger|Comer;Boire|Beber;Parler|Hablar;Dormir|Dormir;Écrire|Escribir;Lire|Leer"],
+["Cuerpo","🧍","Tête|Cabeza;Main|Mano;Oreille|Oreja;Bouche|Boca;Pied|Pie;Nez|Nariz"],
+["Tiempo","⏰","Aujourd'hui|Hoy;Demain|Mañana;Hier|Ayer;Jour|Día;Nuit|Noche;Semaine|Semana"],
+["Ropa","👕","Chemise|Camisa;Pantalon|Pantalones;Chaussures|Zapatos;Chapeau|Sombrero;Manteau|Abrigo;Robe|Vestido"],
+["Casa","🛋️","Table|Mesa;Chaise|Silla;Lit|Cama;Porte|Puerta;Fenêtre|Ventana;Clé|Llave"],
+["Naturaleza","🌳","Soleil|Sol;Lune|Luna;Arbre|Árbol;Fleur|Flor;Mer|Mar;Montagne|Montaña"],
+["Viajes","✈️","Train|Tren;Avion|Avión;Bus|Autobús;Billet|Billete;Valise|Maleta;Aéroport|Aeropuerto"],
+["Preguntas","❓","Quoi|Qué;Qui|Quién;Où|Dónde;Quand|Cuándo;Pourquoi|Por qué;Comment|Cómo"],
+["Deportes","⚽","Football|Fútbol;Basket|Baloncesto;Natation|Natación;Ballon|Balón;Équipe|Equipo;Match|Partido"],
+["Emociones","😊","Heureux|Feliz;Triste|Triste;Fâché|Enfadado;Fatigué|Cansado;Peur|Miedo;Amour|Amor"],
+["Días","📅","Lundi|Lunes;Mardi|Martes;Mercredi|Miércoles;Jeudi|Jueves;Vendredi|Viernes;Samedi|Sábado;Dimanche|Domingo"],
+["Restaurante","🍽️","Café|Café;Thé|Té;Jus|Zumo;Addition|Cuenta;Serveur|Camarero;Menu|Menú"]
+]},
 de:{n:"Alemán",f:"🇩🇪",v:"de-DE",u:[
 ["Saludos","👋","Hallo|Hola;Auf Wiedersehen|Adiós;Danke|Gracias;Bitte|Por favor;Gute Nacht|Buenas noches;Guten Morgen|Buenos días"],
 ["Comida","🍎","Apfel|Manzana;Wasser|Agua;Brot|Pan;Milch|Leche;Käse|Queso;Fisch|Pescado"],
 ["Animales","🐶","Hund|Perro;Katze|Gato;Vogel|Pájaro;Pferd|Caballo;Kuh|Vaca;Kaninchen|Conejo"],
-["Frases","💬","Ich habe Hunger|Tengo hambre;Wo ist die Toilette?|¿Dónde está el baño?;Wie viel kostet das?|¿Cuánto cuesta?;Ich verstehe nicht|No entiendo;Freut mich|Encantado;Ich liebe dich|Te quiero"]]},
+["Números","🔢","Eins|Uno;Zwei|Dos;Drei|Tres;Vier|Cuatro;Fünf|Cinco;Sechs|Seis"],
+["Colores","🎨","Rot|Rojo;Blau|Azul;Grün|Verde;Gelb|Amarillo;Schwarz|Negro;Weiß|Blanco"],
+["Familia","👨‍👩‍👧","Mutter|Madre;Vater|Padre;Bruder|Hermano;Schwester|Hermana;Großvater|Abuelo;Freund|Amigo"],
+["Verbos","🏃","Essen|Comer;Trinken|Beber;Sprechen|Hablar;Schlafen|Dormir;Schreiben|Escribir;Lesen|Leer"],
+["Cuerpo","🧍","Kopf|Cabeza;Hand|Mano;Auge|Ojo;Mund|Boca;Fuß|Pie;Herz|Corazón"],
+["Tiempo","⏰","Heute|Hoy;Morgen|Mañana;Gestern|Ayer;Tag|Día;Nacht|Noche;Woche|Semana"],
+["Ropa","👕","Hemd|Camisa;Hose|Pantalones;Schuhe|Zapatos;Hut|Sombrero;Mantel|Abrigo;Kleid|Vestido"],
+["Casa","🛋️","Tisch|Mesa;Stuhl|Silla;Bett|Cama;Tür|Puerta;Fenster|Ventana;Schlüssel|Llave"],
+  ["Naturaleza","🌳","Sonne|Sol;Mond|Luna;Baum|Árbol;Blume|Flor;Meer|Mar;Berg|Montaña"],
+["Viajes","✈️","Zug|Tren;Flugzeug|Avión;Bus|Autobús;Fahrkarte|Billete;Koffer|Maleta;Flughafen|Aeropuerto"],
+["Preguntas","❓","Was|Qué;Wer|Quién;Wo|Dónde;Wann|Cuándo;Warum|Por qué;Wie|Cómo"],
+["Deportes","⚽","Fußball|Fútbol;Basketball|Baloncesto;Schwimmen|Natación;Ball|Balón;Mannschaft|Equipo;Spiel|Partido"],
+["Emociones","😊","Glücklich|Feliz;Traurig|Triste;Wütend|Enfadado;Müde|Cansado;Angst|Miedo;Liebe|Amor"],
+["Días","📅","Montag|Lunes;Dienstag|Martes;Mittwoch|Miércoles;Donnerstag|Jueves;Freitag|Viernes;Samstag|Sábado;Sonntag|Domingo"],
+["Restaurante","🍽️","Kaffee|Café;Tee|Té;Saft|Zumo;Rechnung|Cuenta;Kellner|Camarero;Speisekarte|Menú"]
+]},
 it:{n:"Italiano",f:"🇮🇹",v:"it-IT",u:[
 ["Saludos","👋","Ciao|Hola;Arrivederci|Adiós;Grazie|Gracias;Per favore|Por favor;Buonanotte|Buenas noches;Buongiorno|Buenos días"],
 ["Comida","🍎","Mela|Manzana;Acqua|Agua;Pane|Pan;Latte|Leche;Formaggio|Queso;Pesce|Pescado"],
 ["Animales","🐶","Cane|Perro;Gatto|Gato;Uccello|Pájaro;Cavallo|Caballo;Mucca|Vaca;Coniglio|Conejo"],
-["Frases","💬","Ho fame|Tengo hambre;Dov'è il bagno?|¿Dónde está el baño?;Quanto costa?|¿Cuánto cuesta?;Non capisco|No entiendo;Piacere|Encantado;Ti amo|Te quiero"]]},
-pt:{n:"Portugués",f:"🇧🇷",v:"pt-BR",u:[
-["Saludos","👋","Olá|Hola;Adeus|Adiós;Obrigado|Gracias;Desculpe|Perdón;Boa noite|Buenas noches;Bom dia|Buenos días"],
+["Números","🔢","Uno|Uno;Due|Dos;Tre|Tres;Quattro|Cuatro;Cinque|Cinco;Sei|Seis"],
+["Colores","🎨","Rosso|Rojo;Blu|Azul;Verde|Verde;Giallo|Amarillo;Nero|Negro;Bianco|Blanco"],
+["Familia","👨‍👩‍👧","Madre|Madre;Padre|Padre;Fratello|Hermano;Sorella|Hermana;Nonno|Abuelo;Amico|Amigo"],
+["Verbos","🏃","Mangiare|Comer;Bere|Beber;Parlare|Hablar;Dormire|Dormir;Scrivere|Escribir;Leggere|Leer"],
+["Cuerpo","🧍","Testa|Cabeza;Mano|Mano;Occhio|Ojo;Bocca|Boca;Piede|Pie;Cuore|Corazón"],
+["Tiempo","⏰","Oggi|Hoy;Domani|Mañana;Ieri|Ayer;Giorno|Día;Notte|Noche;Settimana|Semana"],
+["Ropa","👕","Camicia|Camisa;Pantaloni|Pantalones;Scarpe|Zapatos;Cappello|Sombrero;Cappotto|Abrigo;Vestito|Vestido"],
+["Casa","🛋️","Tavolo|Mesa;Sedia|Silla;Letto|Cama;Porta|Puerta;Finestra|Ventana;Chiave|Llave"],
+["Naturaleza","🌳","Sole|Sol;Luna|Luna;Albero|Árbol;Fiore|Flor;Mare|Mar;Montagna|Montaña"],
+["Viajes","✈️","Treno|Tren;Aereo|Avión;Autobus|Autobús;Biglietto|Billete;Valigia|Maleta;Aeroporto|Aeropuerto"],
+["Preguntas","❓","Che cosa|Qué;Chi|Quién;Dove|Dónde;Quando|Cuándo;Perché|Por qué;Come|Cómo"],
+["Deportes","⚽","Calcio|Fútbol;Pallacanestro|Baloncesto;Nuoto|Natación;Palla|Balón;Squadra|Equipo;Partita|Partido"],
+["Emociones","😊","Felice|Feliz;Triste|Triste;Arrabbiato|Enfadado;Stanco|Cansado;Paura|Miedo;Amore|Amor"],
+["Días","📅","Lunedì|Lunes;Martedì|Martes;Mercoledì|Miércoles;Giovedì|Jueves;Venerdì|Viernes;Sabato|Sábado;Domenica|Domingo"],
+["Restaurante","🍽️","Caffè|Café;Tè|Té;Succo|Zumo;Conto|Cuenta;Cameriere|Camarero;Menu|Menú"]
+]},
+pt:{n:"Portugués",f:"🇵🇹",v:"pt-PT",u:[
+["Saludos","👋","Olá|Hola;Adeus|Adiós;Obrigado|Gracias;Por favor|Por favor;Boa noite|Buenas noches;Bom dia|Buenos días"],
 ["Comida","🍎","Maçã|Manzana;Água|Agua;Pão|Pan;Leite|Leche;Queijo|Queso;Peixe|Pescado"],
-["Animales","🐶","Cachorro|Perro;Ovelha|Oveja;Pássaro|Pájaro;Cavalo|Caballo;Porco|Cerdo;Coelho|Conejo"],
-["Frases","💬","Estou com fome|Tengo hambre;Onde fica o banheiro?|¿Dónde está el baño?;Quanto custa?|¿Cuánto cuesta?;Não entendo|No entiendo;Prazer|Encantado;Eu amo você|Te quiero"]]}
-};
-
-/* ===== MÁS CONTENIDO =====
-   Unidades nuevas para los idiomas anteriores y 3 idiomas nuevos. Misma estructura que arriba:
-   si el idioma ya existe en D, sus unidades se añaden al final; si no, se crea. */
-const N=["Números","🔢"],C=["Colores","🎨"],F=["Familia","👪"],V=["Ciudad","🏙️"],U=(h,s)=>[...h,s];
-const EXTRA={
-en:{u:[U(N,"One|Uno;Two|Dos;Three|Tres;Four|Cuatro;Five|Cinco;Six|Seis"),U(C,"Red|Rojo;Blue|Azul;Green|Verde;Yellow|Amarillo;Black|Negro;White|Blanco"),U(F,"Mother|Madre;Father|Padre;Brother|Hermano;Sister|Hermana;Grandfather|Abuelo;Friend|Amigo"),U(V,"House|Casa;Street|Calle;Shop|Tienda;School|Escuela;Beach|Playa;Car|Coche")]},
-fr:{u:[U(N,"Un|Uno;Deux|Dos;Trois|Tres;Quatre|Cuatro;Cinq|Cinco;Six|Seis"),U(C,"Rouge|Rojo;Bleu|Azul;Vert|Verde;Jaune|Amarillo;Noir|Negro;Blanc|Blanco"),U(F,"Mère|Madre;Père|Padre;Frère|Hermano;Fille|Hija;Ami|Amigo;Famille|Familia"),U(V,"Maison|Casa;Rue|Calle;Magasin|Tienda;École|Escuela;Plage|Playa;Voiture|Coche")]},
-de:{u:[U(N,"Eins|Uno;Zwei|Dos;Drei|Tres;Vier|Cuatro;Fünf|Cinco;Sechs|Seis"),U(C,"Rot|Rojo;Blau|Azul;Grün|Verde;Gelb|Amarillo;Schwarz|Negro;Braun|Marrón"),U(F,"Mutter|Madre;Vater|Padre;Bruder|Hermano;Schwester|Hermana;Freund|Amigo;Familie|Familia"),U(V,"Haus|Casa;Geschäft|Tienda;Schule|Escuela;Strand|Playa;Auto|Coche;Stadt|Ciudad")]},
-it:{u:[U(N,"Due|Dos;Tre|Tres;Quattro|Cuatro;Cinque|Cinco;Sei|Seis;Sette|Siete"),U(C,"Rosso|Rojo;Blu|Azul;Giallo|Amarillo;Nero|Negro;Bianco|Blanco;Arancione|Naranja"),U(F,"Fratello|Hermano;Sorella|Hermana;Nonno|Abuelo;Nonna|Abuela;Amico|Amigo;Famiglia|Familia"),U(V,"Strada|Calle;Negozio|Tienda;Scuola|Escuela;Spiaggia|Playa;Macchina|Coche;Città|Ciudad")]},
-pt:{u:[U(N,"Um|Uno;Dois|Dos;Três|Tres;Quatro|Cuatro;Sete|Siete;Oito|Ocho"),U(C,"Vermelho|Rojo;Amarelo|Amarillo;Preto|Negro;Branco|Blanco;Laranja|Naranja;Roxo|Morado"),U(F,"Mãe|Madre;Pai|Padre;Irmão|Hermano;Irmã|Hermana;Avô|Abuelo;Filho|Hijo"),U(V,"Rua|Calle;Loja|Tienda;Escola|Escuela;Praia|Playa;Carro|Coche;Cidade|Ciudad")]},
-ca:{n:"Catalán",f:"🍅",v:"ca-ES",u:[
-["Saludos","👋","Bon dia|Buenos días;Adéu|Adiós;Gràcies|Gracias;Si us plau|Por favor;Bona nit|Buenas noches;Perdó|Perdón"],
+["Animales","🐶","Cão|Perro;Gato|Gato;Pássaro|Pájaro;Cavalo|Caballo;Vaca|Vaca;Coelho|Conejo"],
+["Números","🔢","Um|Uno;Dois|Dos;Três|Tres;Quatro|Cuatro;Cinco|Cinco;Seis|Seis"],
+["Colores","🎨","Vermelho|Rojo;Azul|Azul;Verde|Verde;Amarelo|Amarillo;Preto|Negro;Branco|Blanco"],
+["Familia","👨‍👩‍👧","Mãe|Madre;Pai|Padre;Irmão|Hermano;Irmã|Hermana;Avô|Abuelo;Amigo|Amigo"],
+["Verbos","🏃","Comer|Comer;Beber|Beber;Falar|Hablar;Dormir|Dormir;Escrever|Escribir;Ler|Leer"],
+["Cuerpo","🧍","Cabeça|Cabeza;Mão|Mano;Olho|Ojo;Boca|Boca;Pé|Pie;Coração|Corazón"],
+["Tiempo","⏰","Hoje|Hoy;Amanhã|Mañana;Ontem|Ayer;Dia|Día;Noite|Noche;Semana|Semana"],
+["Ropa","👕","Camisa|Camisa;Calças|Pantalones;Sapatos|Zapatos;Chapéu|Sombrero;Casaco|Abrigo;Vestido|Vestido"],
+["Casa","🛋️","Mesa|Mesa;Cadeira|Silla;Cama|Cama;Porta|Puerta;Janela|Ventana;Chave|Llave"],
+["Naturaleza","🌳","Sol|Sol;Lua|Luna;Árvore|Árbol;Flor|Flor;Mar|Mar;Montanha|Montaña"],
+["Viajes","✈️","Comboio|Tren;Avião|Avión;Autocarro|Autobús;Bilhete|Billete;Mala|Maleta;Aeroporto|Aeropuerto"],
+["Preguntas","❓","O que|Qué;Quem|Quién;Onde|Dónde;Quando|Cuándo;Porquê|Por qué;Como|Cómo"],
+["Deportes","⚽","Futebol|Fútbol;Basquete|Baloncesto;Natação|Natación;Bola|Balón;Equipa|Equipo;Jogo|Partido"],
+["Emociones","😊","Feliz|Feliz;Triste|Triste;Zangado|Enfadado;Cansado|Cansado;Medo|Miedo;Amor|Amor"],
+["Días","📅","Segunda-feira|Lunes;Terça-feira|Martes;Quarta-feira|Miércoles;Quinta-feira|Jueves;Sexta-feira|Viernes;Sábado|Sábado;Domingo|Domingo"],
+["Restaurante","🍽️","Café|Café;Chá|Té;Sumo|Zumo;Conta|Cuenta;Empregado|Camarero;Menu|Menú"]
+]},
+ca:{n:"Catalán",f:"🏴",v:"ca-ES",u:[
+["Saludos","👋","Hola|Hola;Adeu|Adiós;Gràcies|Gracias;Si us plau|Por favor;Bona nit|Buenas noches;Bon dia|Buenos días"],
 ["Comida","🍎","Poma|Manzana;Aigua|Agua;Pa|Pan;Llet|Leche;Formatge|Queso;Peix|Pescado"],
-["Animales","🐶","Gos|Perro;Ocell|Pájaro;Cavall|Caballo;Ovella|Oveja;Conill|Conejo;Porc|Cerdo"],
-["Frases","💬","Tinc gana|Tengo hambre;On és el lavabo?|¿Dónde está el baño?;Quant costa?|¿Cuánto cuesta?;No ho entenc|No entiendo;Encantat|Encantado;T'estimo|Te quiero"],
-U(N,"Un|Uno;Quatre|Cuatro;Cinc|Cinco;Sis|Seis;Set|Siete;Vuit|Ocho"),U(C,"Vermell|Rojo;Blau|Azul;Groc|Amarillo;Negre|Negro;Blanc|Blanco;Taronja|Naranja"),U(F,"Mare|Madre;Pare|Padre;Germà|Hermano;Germana|Hermana;Avi|Abuelo;Amic|Amigo"),U(V,"Carrer|Calle;Botiga|Tienda;Escola|Escuela;Platja|Playa;Cotxe|Coche;Ciutat|Ciudad")]},
+["Animales","🐶","Gos|Perro;Gat|Gato;Ocell|Pájaro;Cavall|Caballo;Vaca|Vaca;Conill|Conejo"],
+["Números","🔢","Un|Uno;Dos|Dos;Tres|Tres;Quatre|Cuatro;Cinc|Cinco;Sis|Seis"],
+["Colores","🎨","Vermell|Rojo;Blau|Azul;Verd|Verde;Groc|Amarillo;Negre|Negro;Blanc|Blanco"],
+["Familia","👨‍👩‍👧","Mare|Madre;Pare|Padre;Germà|Hermano;Germana|Hermana;Avi|Abuelo;Amic|Amigo"],
+["Verbos","🏃","Menjar|Comer;Beure|Beber;Parlar|Hablar;Dormir|Dormir;Escriure|Escribir;Llegir|Leer"],
+["Cuerpo","🧍","Cap|Cabeza;Mà|Mano;Ull|Ojo;Boca|Boca;Peu|Pie;Cor|Corazón"],
+["Tiempo","⏰","Avui|Hoy;Demà|Mañana;Ahir|Ayer;Dia|Día;Nit|Noche;Setmana|Semana"],
+["Ropa","👕","Camisa|Camisa;Pantalons|Pantalones;Sabates|Zapatos;Barret|Sombrero;Abric|Abrigo;Vestit|Vestido"],
+["Casa","🛋️","Taula|Mesa;Cadira|Silla;Llit|Cama;Porta|Puerta;Finestra|Ventana;Clau|Llave"],
+["Naturaleza","🌳","Sol|Sol;Lluna|Luna;Arbre|Árbol;Flor|Flor;Mar|Mar;Muntanya|Montaña"],
+["Viajes","✈️","Tren|Tren;Avió|Avión;Autobús|Autobús;Bitllet|Billete;Maleta|Maleta;Aeroport|Aeropuerto"],
+["Preguntas","❓","Què|Qué;Qui|Quién;On|Dónde;Quan|Cuándo;Per què|Por qué;Com|Cómo"],
+["Deportes","⚽","Futbol|Fútbol;Bàsquet|Baloncesto;Natació|Natación;Pilota|Balón;Equip|Equipo;Partit|Partido"],
+["Emociones","😊","Feliç|Feliz;Trist|Triste;Enfadat|Enfadado;Cansat|Cansado;Por|Miedo;Amor|Amor"],
+["Días","📅","Dilluns|Lunes;Dimarts|Martes;Dimecres|Miércoles;Dijous|Jueves;Divendres|Viernes;Dissabte|Sábado;Diumenge|Domingo"],
+["Restaurante","🍽️","Cafè|Café;Te|Té;Suc|Zumo;Compte|Cuenta;Cambrer|Camarero;Menú|Menú"]
+]},
 eu:{n:"Euskera",f:"⛰️",v:"eu-ES",u:[
 ["Saludos","👋","Kaixo|Hola;Agur|Adiós;Eskerrik asko|Gracias;Mesedez|Por favor;Gabon|Buenas noches;Egun on|Buenos días"],
 ["Comida","🍎","Sagarra|Manzana;Ura|Agua;Ogia|Pan;Esnea|Leche;Gazta|Queso;Arraina|Pescado"],
 ["Animales","🐶","Txakurra|Perro;Katua|Gato;Txoria|Pájaro;Zaldia|Caballo;Behia|Vaca;Untxia|Conejo"],
-["Frases","💬","Gose naiz|Tengo hambre;Non dago komuna?|¿Dónde está el baño?;Zenbat balio du?|¿Cuánto cuesta?;Ez dut ulertzen|No entiendo;Pozten naiz zu ezagutzeaz|Encantado de conocerte;Maite zaitut|Te quiero"],
-U(N,"Bat|Uno;Bi|Dos;Hiru|Tres;Lau|Cuatro;Bost|Cinco;Sei|Seis"),U(C,"Gorria|Rojo;Urdina|Azul;Horia|Amarillo;Beltza|Negro;Zuria|Blanco;Berdea|Verde"),U(F,"Ama|Madre;Aita|Padre;Aitona|Abuelo;Amona|Abuela;Lagun|Amigo;Seme|Hijo"),U(V,"Etxea|Casa;Kalea|Calle;Denda|Tienda;Eskola|Escuela;Hondartza|Playa;Autoa|Coche")]},
+["Números","🔢","Bat|Uno;Bi|Dos;Hiru|Tres;Lau|Cuatro;Bost|Cinco;Sei|Seis"],
+["Colores","🎨","Gorria|Rojo;Urdina|Azul;Horia|Amarillo;Beltza|Negro;Zuria|Blanco;Berdea|Verde"],
+["Familia","👨‍👩‍👧","Ama|Madre;Aita|Padre;Anaia|Hermano;Arreba|Hermana;Aitona|Abuelo;Lagun|Amigo"],
+["Verbos","🏃","Jan|Comer;Edan|Beber;Hitz egin|Hablar;Lo egin|Dormir;Idatzi|Escribir;Irakurri|Leer"],
+["Cuerpo","🧍","Burua|Cabeza;Eskua|Mano;Begia|Ojo;Ahoa|Boca;Oina|Pie;Bihotza|Corazón"],
+["Tiempo","⏰","Gaur|Hoy;Bihar|Mañana;Atzo|Ayer;Eguna|Día;Gaua|Noche;Astea|Semana"],
+["Ropa","👕","Alkandora|Camisa;Galtzak|Pantalones;Zapatak|Zapatos;Kapela|Sombrero;Berokia|Abrigo;Soinekoa|Vestido"],
+["Casa","🛋️","Mahaia|Mesa;Aulkia|Silla;Ohea|Cama;Atea|Puerta;Leihoa|Ventana;Giltza|Llave"],
+["Naturaleza","🌳","Eguzkia|Sol;Ilargia|Luna;Zuhaitza|Árbol;Lorea|Flor;Itsasoa|Mar;Mendia|Montaña"],
+["Viajes","✈️","Trena|Tren;Hegazkina|Avión;Autobusa|Autobús;Billetea|Billete;Aireportua|Aeropuerto;Geltokia|Estación"],
+["Preguntas","❓","Zer|Qué;Nor|Quién;Non|Dónde;Noiz|Cuándo;Zergatik|Por qué;Nola|Cómo"],
+["Deportes","⚽","Futbola|Fútbol;Saskibaloia|Baloncesto;Igeriketa|Natación;Pilota|Balón;Taldea|Equipo;Partida|Partido"],
+["Emociones","😊","Pozik|Feliz;Triste|Triste;Haserre|Enfadado;Nekatuta|Cansado;Beldurra|Miedo;Maitasuna|Amor"],
+["Días","📅","Astelehena|Lunes;Asteartea|Martes;Asteazkena|Miércoles;Osteguna|Jueves;Ostirala|Viernes;Larunbata|Sábado;Igandea|Domingo"],
+["Restaurante","🍽️","Kafea|Café;Tea|Té;Zukua|Zumo;Kontua|Cuenta;Zerbitzaria|Camarero;Menua|Menú"]
+]},
 nl:{n:"Neerlandés",f:"🇳🇱",v:"nl-NL",u:[
 ["Saludos","👋","Hallo|Hola;Tot ziens|Adiós;Dank je|Gracias;Alsjeblieft|Por favor;Goedenacht|Buenas noches;Goedemorgen|Buenos días"],
 ["Comida","🍎","Appel|Manzana;Water|Agua;Brood|Pan;Melk|Leche;Kaas|Queso;Vis|Pescado"],
 ["Animales","🐶","Hond|Perro;Kat|Gato;Vogel|Pájaro;Paard|Caballo;Koe|Vaca;Konijn|Conejo"],
-["Frases","💬","Ik heb honger|Tengo hambre;Waar is het toilet?|¿Dónde está el baño?;Hoeveel kost het?|¿Cuánto cuesta?;Ik begrijp het niet|No entiendo;Aangenaam|Encantado;Ik hou van je|Te quiero"],
-U(N,"Een|Uno;Twee|Dos;Drie|Tres;Vier|Cuatro;Vijf|Cinco;Zes|Seis"),U(C,"Rood|Rojo;Blauw|Azul;Groen|Verde;Geel|Amarillo;Zwart|Negro;Wit|Blanco"),U(F,"Moeder|Madre;Vader|Padre;Broer|Hermano;Zus|Hermana;Opa|Abuelo;Vriend|Amigo"),U(V,"Huis|Casa;Straat|Calle;Winkel|Tienda;School|Escuela;Strand|Playa;Auto|Coche")]}
+["Números","🔢","Een|Uno;Twee|Dos;Drie|Tres;Vier|Cuatro;Vijf|Cinco;Zes|Seis"],
+["Colores","🎨","Rood|Rojo;Blauw|Azul;Groen|Verde;Geel|Amarillo;Zwart|Negro;Wit|Blanco"],
+["Familia","👨‍👩‍👧","Moeder|Madre;Vader|Padre;Broer|Hermano;Zus|Hermana;Opa|Abuelo;Vriend|Amigo"],
+["Verbos","🏃","Eten|Comer;Drinken|Beber;Spreken|Hablar;Slapen|Dormir;Schrijven|Escribir;Lezen|Leer"],
+["Cuerpo","🧍","Hoofd|Cabeza;Hand|Mano;Oog|Ojo;Mond|Boca;Voet|Pie;Hart|Corazón"],
+["Tiempo","⏰","Vandaag|Hoy;Morgen|Mañana;Gisteren|Ayer;Dag|Día;Nacht|Noche;Week|Semana"],
+["Ropa","👕","Overhemd|Camisa;Broek|Pantalones;Schoenen|Zapatos;Hoed|Sombrero;Jas|Abrigo;Jurk|Vestido"],
+["Casa","🛋️","Tafel|Mesa;Stoel|Silla;Bed|Cama;Deur|Puerta;Raam|Ventana;Sleutel|Llave"],
+["Naturaleza","🌳","Zon|Sol;Maan|Luna;Boom|Árbol;Bloem|Flor;Zee|Mar;Berg|Montaña"],
+["Viajes","✈️","Trein|Tren;Vliegtuig|Avión;Bus|Autobús;Kaartje|Billete;Koffer|Maleta;Luchthaven|Aeropuerto"],
+["Preguntas","❓","Wat|Qué;Wie|Quién;Waar|Dónde;Wanneer|Cuándo;Waarom|Por qué;Hoe|Cómo"],
+["Deportes","⚽","Voetbal|Fútbol;Basketbal|Baloncesto;Zwemmen|Natación;Bal|Balón;Team|Equipo;Wedstrijd|Partido"],
+["Emociones","😊","Blij|Feliz;Verdrietig|Triste;Boos|Enfadado;Moe|Cansado;Angst|Miedo;Liefde|Amor"],
+["Días","📅","Maandag|Lunes;Dinsdag|Martes;Woensdag|Miércoles;Donderdag|Jueves;Vrijdag|Viernes;Zaterdag|Sábado;Zondag|Domingo"],
+["Restaurante","🍽️","Koffie|Café;Thee|Té;Sap|Zumo;Rekening|Cuenta;Ober|Camarero;Menu|Menú"]
+]}
 };
-for(const k in EXTRA)D[k]?D[k].u.push(...EXTRA[k].u):D[k]=EXTRA[k];
-
-/* ===== MÁS UNIDADES (EXTRA2) =====
-   8 unidades más para cada idioma. Para añadir otra, crea una cabecera (["Nombre","emoji"]) y
-   añade U(cabecera,"palabra|traducción;...") a la lista del idioma que quieras. */
-const VB=["Verbos","🏃"],BD=["Cuerpo","🧍"],TM=["Tiempo","⏰"],RP=["Ropa","👕"],CS=["Casa","🛋️"],NT=["Naturaleza","🌳"],VJ=["Viajes","✈️"],PR=["Preguntas","❓"];
-const EXTRA2={
-en:{u:[U(VB,"To eat|Comer;To drink|Beber;To speak|Hablar;To sleep|Dormir;To write|Escribir;To read|Leer"),U(BD,"Head|Cabeza;Hand|Mano;Eye|Ojo;Mouth|Boca;Foot|Pie;Heart|Corazón"),U(TM,"Today|Hoy;Tomorrow|Mañana;Yesterday|Ayer;Day|Día;Night|Noche;Week|Semana"),U(RP,"Shirt|Camisa;Trousers|Pantalones;Shoes|Zapatos;Hat|Sombrero;Coat|Abrigo;Dress|Vestido"),U(CS,"Table|Mesa;Chair|Silla;Bed|Cama;Door|Puerta;Window|Ventana;Key|Llave"),U(NT,"Sun|Sol;Moon|Luna;Tree|Árbol;Flower|Flor;Sea|Mar;Mountain|Montaña"),U(VJ,"Train|Tren;Plane|Avión;Bus|Autobús;Ticket|Billete;Suitcase|Maleta;Airport|Aeropuerto"),U(PR,"What|Qué;Who|Quién;Where|Dónde;When|Cuándo;Why|Por qué;How|Cómo")]},
-fr:{u:[U(VB,"Manger|Comer;Boire|Beber;Parler|Hablar;Écrire|Escribir;Lire|Leer;Aimer|Amar"),U(BD,"Tête|Cabeza;Main|Mano;Oreille|Oreja;Bouche|Boca;Pied|Pie;Nez|Nariz"),U(TM,"Aujourd'hui|Hoy;Demain|Mañana;Hier|Ayer;Jour|Día;Nuit|Noche;Semaine|Semana"),U(RP,"Chemise|Camisa;Pantalon|Pantalones;Chaussures|Zapatos;Chapeau|Sombrero;Manteau|Abrigo;Robe|Vestido"),U(CS,"Table|Mesa;Chaise|Silla;Lit|Cama;Porte|Puerta;Fenêtre|Ventana;Clé|Llave"),U(NT,"Soleil|Sol;Lune|Luna;Arbre|Árbol;Fleur|Flor;Mer|Mar;Montagne|Montaña"),U(VJ,"Avion|Avión;Billet|Billete;Valise|Maleta;Aéroport|Aeropuerto;Gare|Estación;Voyage|Viaje"),U(PR,"Quoi|Qué;Qui|Quién;Où|Dónde;Quand|Cuándo;Pourquoi|Por qué;Comment|Cómo")]},
-de:{u:[U(VB,"Essen|Comer;Trinken|Beber;Sprechen|Hablar;Schlafen|Dormir;Schreiben|Escribir;Lesen|Leer"),U(BD,"Kopf|Cabeza;Hand|Mano;Auge|Ojo;Mund|Boca;Bein|Pierna;Herz|Corazón"),U(TM,"Heute|Hoy;Morgen|Mañana;Gestern|Ayer;Tag|Día;Nacht|Noche;Woche|Semana"),U(RP,"Hemd|Camisa;Hose|Pantalones;Schuhe|Zapatos;Hut|Sombrero;Mantel|Abrigo;Kleid|Vestido"),U(CS,"Tisch|Mesa;Stuhl|Silla;Bett|Cama;Tür|Puerta;Fenster|Ventana;Schlüssel|Llave"),U(NT,"Sonne|Sol;Mond|Luna;Baum|Árbol;Blume|Flor;Meer|Mar;Berg|Montaña"),U(VJ,"Zug|Tren;Flugzeug|Avión;Bus|Autobús;Fahrkarte|Billete;Koffer|Maleta;Flughafen|Aeropuerto"),U(PR,"Was|Qué;Wer|Quién;Wo|Dónde;Wann|Cuándo;Warum|Por qué;Wie|Cómo")]},
-it:{u:[U(VB,"Mangiare|Comer;Bere|Beber;Parlare|Hablar;Dormire|Dormir;Scrivere|Escribir;Leggere|Leer"),U(BD,"Testa|Cabeza;Occhio|Ojo;Bocca|Boca;Piede|Pie;Cuore|Corazón;Naso|Nariz"),U(TM,"Oggi|Hoy;Domani|Mañana;Ieri|Ayer;Giorno|Día;Notte|Noche;Settimana|Semana"),U(RP,"Camicia|Camisa;Pantaloni|Pantalones;Scarpe|Zapatos;Cappello|Sombrero;Cappotto|Abrigo;Vestito|Vestido"),U(CS,"Tavolo|Mesa;Sedia|Silla;Letto|Cama;Porta|Puerta;Finestra|Ventana;Chiave|Llave"),U(NT,"Sole|Sol;Albero|Árbol;Fiore|Flor;Mare|Mar;Montagna|Montaña;Pioggia|Lluvia"),U(VJ,"Treno|Tren;Aereo|Avión;Autobus|Autobús;Biglietto|Billete;Valigia|Maleta;Aeroporto|Aeropuerto"),U(PR,"Che cosa|Qué;Chi|Quién;Dove|Dónde;Quando|Cuándo;Perché|Por qué;Come|Cómo")]},
-pt:{u:[U(VB,"Falar|Hablar;Escrever|Escribir;Ler|Leer;Ficar|Quedarse;Trabalhar|Trabajar;Andar|Caminar"),U(BD,"Cabeça|Cabeza;Mão|Mano;Olho|Ojo;Pé|Pie;Coração|Corazón;Orelha|Oreja"),U(TM,"Hoje|Hoy;Amanhã|Mañana;Ontem|Ayer;Dia|Día;Noite|Noche;Mês|Mes"),U(RP,"Calças|Pantalones;Sapatos|Zapatos;Chapéu|Sombrero;Casaco|Abrigo;Saia|Falda;Meias|Calcetines"),U(CS,"Cadeira|Silla;Porta|Puerta;Janela|Ventana;Chave|Llave;Quarto|Habitación;Cozinha|Cocina"),U(NT,"Lua|Luna;Árvore|Árbol;Chuva|Lluvia;Montanha|Montaña;Estrela|Estrella;Vento|Viento"),U(VJ,"Trem|Tren;Avião|Avión;Ônibus|Autobús;Bilhete|Billete;Mala|Maleta;Aeroporto|Aeropuerto"),U(PR,"O que|Qué;Quem|Quién;Onde|Dónde;Quando|Cuándo;Por que|Por qué;Como|Cómo")]},
-ca:{u:[U(VB,"Menjar|Comer;Beure|Beber;Parlar|Hablar;Escriure|Escribir;Llegir|Leer;Anar|Ir"),U(BD,"Cap|Cabeza;Mà|Mano;Ull|Ojo;Peu|Pie;Cor|Corazón;Orella|Oreja"),U(TM,"Avui|Hoy;Demà|Mañana;Ahir|Ayer;Dia|Día;Nit|Noche;Setmana|Semana"),U(RP,"Pantalons|Pantalones;Sabates|Zapatos;Barret|Sombrero;Abric|Abrigo;Vestit|Vestido;Faldilla|Falda"),U(CS,"Taula|Mesa;Cadira|Silla;Llit|Cama;Porta|Puerta;Finestra|Ventana;Clau|Llave"),U(NT,"Lluna|Luna;Arbre|Árbol;Muntanya|Montaña;Pluja|Lluvia;Vent|Viento;Núvol|Nube"),U(VJ,"Avió|Avión;Bitllet|Billete;Aeroport|Aeropuerto;Estació|Estación;Viatge|Viaje;Equipatge|Equipaje"),U(PR,"Què|Qué;Qui|Quién;On|Dónde;Quan|Cuándo;Per què|Por qué;Com|Cómo")]},
-eu:{u:[U(VB,"Jan|Comer;Edan|Beber;Hitz egin|Hablar;Lo egin|Dormir;Idatzi|Escribir;Irakurri|Leer"),U(BD,"Burua|Cabeza;Eskua|Mano;Begia|Ojo;Ahoa|Boca;Oina|Pie;Bihotza|Corazón"),U(TM,"Gaur|Hoy;Bihar|Mañana;Atzo|Ayer;Eguna|Día;Gaua|Noche;Astea|Semana"),U(RP,"Alkandora|Camisa;Galtzak|Pantalones;Zapatak|Zapatos;Kapela|Sombrero;Berokia|Abrigo;Soinekoa|Vestido"),U(CS,"Mahaia|Mesa;Aulkia|Silla;Ohea|Cama;Atea|Puerta;Leihoa|Ventana;Giltza|Llave"),U(NT,"Eguzkia|Sol;Ilargia|Luna;Zuhaitza|Árbol;Lorea|Flor;Itsasoa|Mar;Mendia|Montaña"),U(VJ,"Trena|Tren;Hegazkina|Avión;Autobusa|Autobús;Billetea|Billete;Aireportua|Aeropuerto;Geltokia|Estación"),U(PR,"Zer|Qué;Nor|Quién;Non|Dónde;Noiz|Cuándo;Zergatik|Por qué;Nola|Cómo")]},
-nl:{u:[U(VB,"Eten|Comer;Drinken|Beber;Spreken|Hablar;Slapen|Dormir;Schrijven|Escribir;Lezen|Leer"),U(BD,"Hoofd|Cabeza;Hand|Mano;Oog|Ojo;Mond|Boca;Voet|Pie;Hart|Corazón"),U(TM,"Vandaag|Hoy;Morgen|Mañana;Gisteren|Ayer;Dag|Día;Nacht|Noche;Week|Semana"),U(RP,"Overhemd|Camisa;Broek|Pantalones;Schoenen|Zapatos;Hoed|Sombrero;Jas|Abrigo;Jurk|Vestido"),U(CS,"Tafel|Mesa;Stoel|Silla;Bed|Cama;Deur|Puerta;Raam|Ventana;Sleutel|Llave"),U(NT,"Zon|Sol;Maan|Luna;Boom|Árbol;Bloem|Flor;Zee|Mar;Berg|Montaña"),U(VJ,"Trein|Tren;Vliegtuig|Avión;Bus|Autobús;Kaartje|Billete;Koffer|Maleta;Luchthaven|Aeropuerto"),U(PR,"Wat|Qué;Wie|Quién;Waar|Dónde;Wanneer|Cuándo;Waarom|Por qué;Hoe|Cómo")]}
-};
-for(const k in EXTRA2)D[k].u.push(...EXTRA2[k].u);
-
-/* ===== MÁS UNIDADES (EXTRA3) ===== */
-const PF=["Profesiones","💼"],DP=["Deportes","⚽"],EM=["Emociones","😊"],NB=["Números II","🔟"],DS=["Días","📅"],ES=["Estaciones","🍂"],FV=["Frutas y verduras","🥕"],RS=["Restaurante","🍽️"];
-const EXTRA3={
-en:{u:[U(PF,"Doctor|Médico;Teacher|Profesor;Cook|Cocinero;Police officer|Policía;Firefighter|Bombero;Lawyer|Abogado"),U(DP,"Football|Fútbol;Basketball|Baloncesto;Swimming|Natación;Ball|Balón;Team|Equipo;Match|Partido"),U(EM,"Happy|Feliz;Sad|Triste;Angry|Enfadado;Tired|Cansado;Fear|Miedo;Love|Amor"),U(NB,"Seven|Siete;Eight|Ocho;Nine|Nueve;Ten|Diez;Twenty|Veinte;Hundred|Cien"),U(DS,"Monday|Lunes;Tuesday|Martes;Wednesday|Miércoles;Thursday|Jueves;Friday|Viernes;Saturday|Sábado;Sunday|Domingo"),U(ES,"Spring|Primavera;Summer|Verano;Autumn|Otoño;Winter|Invierno;Year|Año;Hour|Hora"),U(FV,"Orange|Naranja;Banana|Plátano;Grape|Uva;Strawberry|Fresa;Potato|Patata;Carrot|Zanahoria"),U(RS,"Coffee|Café;Tea|Té;Beer|Cerveza;Wine|Vino;Bill|Cuenta;Waiter|Camarero")]},
-fr:{u:[U(PF,"Médecin|Médico;Professeur|Profesor;Cuisinier|Cocinero;Policier|Policía;Pompier|Bombero;Avocat|Abogado"),U(DP,"Football|Fútbol;Basket|Baloncesto;Natation|Natación;Ballon|Balón;Équipe|Equipo;Match|Partido"),U(EM,"Heureux|Feliz;Fâché|Enfadado;Fatigué|Cansado;Peur|Miedo;Amour|Amor;Rire|Reír"),U(NB,"Sept|Siete;Huit|Ocho;Neuf|Nueve;Dix|Diez;Vingt|Veinte;Cent|Cien"),U(DS,"Lundi|Lunes;Mardi|Martes;Mercredi|Miércoles;Jeudi|Jueves;Vendredi|Viernes;Samedi|Sábado;Dimanche|Domingo"),U(ES,"Printemps|Primavera;Été|Verano;Automne|Otoño;Hiver|Invierno;An|Año;Heure|Hora"),U(FV,"Orange|Naranja;Banane|Plátano;Raisin|Uva;Fraise|Fresa;Pomme de terre|Patata;Carotte|Zanahoria"),U(RS,"Thé|Té;Bière|Cerveza;Vin|Vino;Addition|Cuenta;Serveur|Camarero;Jus|Zumo")]},
-de:{u:[U(PF,"Arzt|Médico;Lehrer|Profesor;Koch|Cocinero;Polizist|Policía;Feuerwehrmann|Bombero;Anwalt|Abogado"),U(DP,"Basketball|Baloncesto;Schwimmen|Natación;Ball|Balón;Mannschaft|Equipo;Spiel|Partido;Sport|Deporte"),U(EM,"Glücklich|Feliz;Traurig|Triste;Wütend|Enfadado;Müde|Cansado;Angst|Miedo;Liebe|Amor"),U(NB,"Sieben|Siete;Acht|Ocho;Neun|Nueve;Zehn|Diez;Zwanzig|Veinte;Hundert|Cien"),U(DS,"Montag|Lunes;Dienstag|Martes;Mittwoch|Miércoles;Donnerstag|Jueves;Freitag|Viernes;Samstag|Sábado;Sonntag|Domingo"),U(ES,"Frühling|Primavera;Sommer|Verano;Herbst|Otoño;Winter|Invierno;Jahr|Año;Stunde|Hora"),U(FV,"Orange|Naranja;Banane|Plátano;Traube|Uva;Erdbeere|Fresa;Kartoffel|Patata;Karotte|Zanahoria"),U(RS,"Kaffee|Café;Tee|Té;Bier|Cerveza;Wein|Vino;Rechnung|Cuenta;Kellner|Camarero")]},
-it:{u:[U(PF,"Medico|Médico;Insegnante|Profesor;Cuoco|Cocinero;Poliziotto|Policía;Pompiere|Bombero;Avvocato|Abogado"),U(DP,"Calcio|Fútbol;Pallacanestro|Baloncesto;Nuoto|Natación;Palla|Balón;Squadra|Equipo;Partita|Partido"),U(EM,"Felice|Feliz;Arrabbiato|Enfadado;Stanco|Cansado;Paura|Miedo;Amore|Amor;Gioia|Alegría"),U(NB,"Otto|Ocho;Nove|Nueve;Dieci|Diez;Venti|Veinte;Cento|Cien;Mille|Mil"),U(DS,"Lunedì|Lunes;Martedì|Martes;Mercoledì|Miércoles;Giovedì|Jueves;Venerdì|Viernes;Sabato|Sábado;Domenica|Domingo"),U(ES,"Estate|Verano;Autunno|Otoño;Inverno|Invierno;Anno|Año;Ora|Hora;Mese|Mes"),U(FV,"Arancia|Naranja;Banana|Plátano;Fragola|Fresa;Carota|Zanahoria;Pomodoro|Tomate;Limone|Limón"),U(RS,"Caffè|Café;Tè|Té;Birra|Cerveza;Conto|Cuenta;Cameriere|Camarero;Succo|Zumo")]},
-pt:{u:[U(PF,"Professor|Profesor;Cozinheiro|Cocinero;Policial|Policía;Bombeiro|Bombero;Advogado|Abogado;Motorista|Conductor"),U(DP,"Futebol|Fútbol;Basquete|Baloncesto;Natação|Natación;Bola|Balón;Equipe|Equipo;Jogo|Partido"),U(EM,"Bravo|Enfadado;Medo|Miedo;Saudade|Nostalgia;Sorriso|Sonrisa;Riso|Risa;Choro|Llanto"),U(NB,"Oito|Ocho;Nove|Nueve;Dez|Diez;Vinte|Veinte;Cem|Cien;Onze|Once"),U(DS,"Segunda|Lunes;Terça|Martes;Quarta|Miércoles;Quinta|Jueves;Sexta|Viernes"),U(ES,"Verão|Verano;Outono|Otoño;Inverno|Invierno;Ano|Año;Tempo|Tiempo"),U(FV,"Laranja|Naranja;Morango|Fresa;Batata|Patata;Cenoura|Zanahoria;Limão|Limón;Abacaxi|Piña"),U(RS,"Chá|Té;Cerveja|Cerveza;Vinho|Vino;Conta|Cuenta;Garçom|Camarero;Suco|Zumo")]},
-ca:{u:[U(PF,"Metge|Médico;Mestre|Maestro;Cuiner|Cocinero;Bomber|Bombero;Advocat|Abogado;Pagès|Campesino"),U(DP,"Bàsquet|Baloncesto;Natació|Natación;Pilota|Balón;Equip|Equipo;Partit|Partido;Esport|Deporte"),U(EM,"Feliç|Feliz;Trist|Triste;Enfadat|Enfadado;Cansat|Cansado;Por|Miedo;Riure|Reír"),U(NB,"Nou|Nueve;Deu|Diez;Vint|Veinte;Cent|Cien;Onze|Once;Dotze|Doce"),U(DS,"Dilluns|Lunes;Dimarts|Martes;Dimecres|Miércoles;Dijous|Jueves;Divendres|Viernes;Dissabte|Sábado;Diumenge|Domingo"),U(ES,"Estiu|Verano;Tardor|Otoño;Hivern|Invierno;Any|Año;Temps|Tiempo"),U(FV,"Taronja|Naranja;Plàtan|Plátano;Raïm|Uva;Maduixa|Fresa;Pastanaga|Zanahoria;Albergínia|Berenjena"),U(RS,"Cafè|Café;Cervesa|Cerveza;Vi|Vino;Compte|Cuenta;Cambrer|Camarero;Suc|Zumo")]},
-eu:{u:[U(PF,"Medikua|Médico;Irakaslea|Profesor;Sukaldaria|Cocinero;Polizia|Policía;Suhiltzailea|Bombero;Abokatua|Abogado"),U(DP,"Futbola|Fútbol;Saskibaloia|Baloncesto;Igeriketa|Natación;Pilota|Balón;Taldea|Equipo;Partida|Partido"),U(EM,"Pozik|Feliz;Haserre|Enfadado;Nekatuta|Cansado;Beldurra|Miedo;Maitasuna|Amor;Tristea|Tristeza"),U(NB,"Zazpi|Siete;Zortzi|Ocho;Bederatzi|Nueve;Hamar|Diez;Hogei|Veinte;Ehun|Cien"),U(DS,"Astelehena|Lunes;Asteartea|Martes;Asteazkena|Miércoles;Osteguna|Jueves;Ostirala|Viernes;Larunbata|Sábado;Igandea|Domingo"),U(ES,"Udaberria|Primavera;Uda|Verano;Udazkena|Otoño;Negua|Invierno;Urtea|Año;Ordua|Hora"),U(FV,"Laranja|Naranja;Platanoa|Plátano;Mahatsa|Uva;Marrubia|Fresa;Azenarioa|Zanahoria;Limoia|Limón"),U(RS,"Kafea|Café;Tea|Té;Garagardoa|Cerveza;Ardoa|Vino;Kontua|Cuenta;Zerbitzaria|Camarero")]},
-nl:{u:[U(PF,"Arts|Médico;Leraar|Profesor;Kok|Cocinero;Politieagent|Policía;Brandweerman|Bombero;Advocaat|Abogado"),U(DP,"Voetbal|Fútbol;Basketbal|Baloncesto;Zwemmen|Natación;Bal|Balón;Team|Equipo;Wedstrijd|Partido"),U(EM,"Blij|Feliz;Verdrietig|Triste;Boos|Enfadado;Moe|Cansado;Angst|Miedo;Liefde|Amor"),U(NB,"Zeven|Siete;Acht|Ocho;Negen|Nueve;Tien|Diez;Twintig|Veinte;Honderd|Cien"),U(DS,"Maandag|Lunes;Dinsdag|Martes;Woensdag|Miércoles;Donderdag|Jueves;Vrijdag|Viernes;Zaterdag|Sábado;Zondag|Domingo"),U(ES,"Lente|Primavera;Zomer|Verano;Herfst|Otoño;Winter|Invierno;Jaar|Año;Uur|Hora"),U(FV,"Sinaasappel|Naranja;Banaan|Plátano;Druif|Uva;Aardbei|Fresa;Aardappel|Patata;Wortel|Zanahoria"),U(RS,"Koffie|Café;Thee|Té;Bier|Cerveza;Wijn|Vino;Rekening|Cuenta;Ober|Camarero")]}
-};
-for(const k in EXTRA3)D[k].u.push(...EXTRA3[k].u);
-
-/* ===== UTILIDADES ===== */
-const K="lingonest2",$=i=>document.getElementById(i);
-let S={lang:"en",xp:0,streak:0,last:"",day:"",dxp:0,done:{},fails:{}},LS,chk;
-try{Object.assign(S,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-const today=()=>new Date().toDateString(),yday=()=>new Date(Date.now()-864e5).toDateString();
-if(S.last&&S.last!==today()&&S.last!==yday())S.streak=0;
-const L=()=>D[S.lang],pairs=s=>s.split(";").map(x=>x.split("|"));
-const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();
-const stars=a=>a>=90?"⭐⭐⭐":a>=70?"⭐⭐":"⭐";
-const show=id=>["home","lesson","end"].forEach(x=>$(x).classList.toggle("hidden",x!==id));
-const ready=v=>$("go").disabled=!v;
-const xp=n=>{if(S.day!==today()){S.day=today();S.dxp=0}S.xp+=n;S.dxp+=n;save()};
-const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=L().v;speechSynthesis.speak(u)}catch(e){}};
-let ac;const beep=(f,d=.12)=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
-
-/* ===== INICIO ===== */
-function home(){
-  show("home");if(S.day!==today()){S.day=today();S.dxp=0}
-  const dn=S.done[S.lang]||{},g=Math.min(S.dxp,50),nf=Object.keys(S.fails[S.lang]||{}).length;
-  $("home").innerHTML=`<div class="top"><div class="logo">🪺 Nesthug</div><div class="stats"><span>🔥 ${S.streak}</span><span>⭐ ${S.xp}</span></div></div>
-  <div class="langs">${Object.keys(D).map(k=>`<button class="chip ${k===S.lang?"on":""}" data-l="${k}">${D[k].f} ${D[k].n}</button>`).join("")}</div>
-  <div class="card"><b>Nivel ${Math.floor(S.xp/100)+1}</b> · Meta diaria: ${g}/50 XP<div class="bar"><i style="width:${g*2}%"></i></div></div>
-  <button class="unit" id="pr"><span class="ic">🎲</span><span><b>Práctica libre</b><br><small>8 ejercicios al azar con todo el vocabulario</small></span></button>${nf?`<button class="unit" id="rf"><span class="ic">🔁</span><span><b>Repasar fallos</b><br><small>${nf} palabra(s) por repasar</small></span></button>`:""}${L().u.map((u,i)=>{const open=i<2||dn[i-2]!==undefined;return `<button class="unit" ${open?"":"disabled"} data-i="${i}"><span class="ic">${open?u[1]:"🔒"}</span><span><b>${u[0]}</b><br><small>${dn[i]!==undefined?stars(dn[i])+" · "+dn[i]+"%":open?"Empezar":"Completa la anterior"}</small></span></button>`}).join("")}
-  <button class="btn sec" id="rs">Reiniciar progreso</button>`;
-  document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();home()});
-  document.querySelectorAll(".unit").forEach(b=>b.onclick=()=>start(+b.dataset.i));$("pr").onclick=()=>start(-1);if($("rf"))$("rf").onclick=()=>start(-2);
-  $("rs").onclick=()=>{if(confirm("¿Borrar todo tu progreso?")){S={lang:S.lang,xp:0,streak:0,last:"",day:"",dxp:0,done:{},fails:{}};save();home()}};
+const KEY="lingonest_single_v1";
+let S={lang:"en",xp:0,streak:0,last:"",day:"",dxp:0,done:{}};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch(e){}
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toDateString();
+const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(S.last&&S.last!==today()&&S.last!==new Date(Date.now()-86400000).toDateString())S.streak=0;
+function show(id){["home","lesson","end"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function say(t){try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=D[S.lang].v;speechSynthesis.speak(u)}catch(e){}}
+function addXP(n){if(S.day!==today()){S.day=today();S.dxp=0}S.xp+=n;S.dxp+=n;save()}
+function updateStats(){$("xp").textContent=S.xp;$("streak").textContent=S.streak;$("dailyText").textContent=S.dxp+" / 30 XP";$("dailyBar").style.width=Math.min(100,S.dxp/30*100)+"%"}
+function renderHome(){
+ show("home");updateStats();
+ $("langs").innerHTML=Object.entries(D).map(([k,v])=>`<button class="chip ${S.lang===k?"on":""}" data-lang="${k}">${v.f} ${v.n}</button>`).join("");
+ $("langs").querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{S.lang=b.dataset.lang;save();renderHome()});
+ $("courseTitle").textContent="Unidades de "+D[S.lang].n;
+ $("units").innerHTML=D[S.lang].u.map((u,i)=>{let key=S.lang+"_"+i,done=S.done[key]||0;return `<button class="unit" data-unit="${i}"><span class="ic">${u[1]}</span><span><strong>${u[0]}</strong><small>${u[2].split(";").length} palabras y expresiones</small></span><span class="rightside"><b>${done?"⭐ "+done+" XP":"▶️"}</b><br><small>${done?"Practicar":"Empezar"}</small></span></button>`}).join("");
+ $("units").querySelectorAll("[data-unit]").forEach(b=>b.onclick=()=>startLesson(Number(b.dataset.unit)));
 }
-
-/* ===== LECCIÓN ===== */
-function build(ui){
-  const pool=L().u.flatMap(u=>pairs(u[2])),ps=ui===-2?sh(Object.keys(S.fails[S.lang]||{})).slice(0,8).map(x=>x.split("|")):ui<0?sh(pool).slice(0,8):pairs(L().u[ui][2]);
-  const dis=(a,i)=>sh([...new Set(pool.map(p=>p[i]))].filter(x=>x!==a)).slice(0,3);
-  const q=[{k:"match",p:sh(ps).slice(0,4)}];
-  sh(ps).forEach(([t,s])=>{
-    const ks=t.split(" ").length>2?["order","pick","tr"]:["pick","pick2","listen","tr"],k=ks[Math.random()*ks.length|0];
-    q.push(k==="pick"?{k:"pick",q:"Traduce esta palabra",big:t,say:t,a:s,o:sh([s,...dis(s,1)])}
-    :k==="pick2"?{k:"pick",q:"¿Cómo se dice?",big:s,a:t,o:sh([t,...dis(t,0)])}
-    :k==="listen"?{k:"pick",q:"Escucha y elige el significado",say:t,a:s,auto:1,o:sh([s,...dis(s,1)])}
-    :k==="tr"?(Math.random()<.5?{k:"tr",q:"Escríbelo en español",big:t,say:t,a:s}:{k:"tr",q:"Escríbelo en "+L().n.toLowerCase(),big:s,a:t})
-    :{k:"order",s,t});q[q.length-1].p=[t,s];
-  });
-  return q;
+let lesson=null;
+function startLesson(index){
+ const u=D[S.lang].u[index],items=u[2].split(";").map(x=>{let p=x.split("|");return {a:p[0],b:p[1]}});
+ lesson={index,title:u[0],items:shuffle(items).slice(0,Math.min(8,items.length)),step:0,hearts:3,selected:null,locked:false,correct:0};
+ show("lesson");$("hearts").textContent="❤️❤️❤️";renderQuestion();
 }
-function start(ui){LS={ui,q:build(ui),k:0,h:5,ok:0,errs:0,gain:0};show("lesson");next()}
-function next(){
-  if(LS.k>=LS.q.length)return fin();
-  const e=LS.e=LS.q[LS.k];LS.done=false;
-  $("fb").className="fb hidden";$("go").textContent="Comprobar";ready(false);
-  $("prog").style.width=(LS.k/LS.q.length*100)+"%";$("hearts").textContent="❤️ "+LS.h;
-  ({pick:rPick,tr:rTr,order:rOrder,match:rMatch})[e.k](e);
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function renderQuestion(){
+ const q=lesson.items[lesson.step];lesson.selected=null;lesson.locked=false;
+ $("prog").style.width=(lesson.step/lesson.items.length*100)+"%";$("hearts").textContent="❤️".repeat(lesson.hearts)+"🖤".repeat(3-lesson.hearts);
+ $("fb").className="fb hidden";$("fb").textContent="";$("go").disabled=true;$("go").textContent="Comprobar";
+ const type=lesson.step%3;let html=`<p class="muted">${lesson.title} · Pregunta ${lesson.step+1} de ${lesson.items.length}</p>`;
+ if(type===0){
+   const choices=shuffle([q.b,...shuffle(lesson.items.filter(x=>x!==q).map(x=>x.b)).slice(0,3)]);
+   html+=`<div class="q">¿Qué significa esta palabra?</div><div class="big">${escapeHTML(q.a)} <button class="spk" id="speak" title="Escuchar">🔊</button></div><div class="opts two">${choices.map((c,i)=>`<button class="opt" data-choice="${i}">${escapeHTML(c)}</button>`).join("")}</div>`;
+   setTimeout(()=>{let s=$("speak");if(s)s.onclick=()=>say(q.a)},0);
+ }else if(type===1){
+   html+=`<div class="q">Escribe la traducción en español</div><div class="big">${escapeHTML(q.a)} <button class="spk" id="speak" title="Escuchar">🔊</button></div><input class="txt" id="answer" autocomplete="off" placeholder="Escribe aquí…">`;
+   setTimeout(()=>{let s=$("speak");if(s)s.onclick=()=>say(q.a);let a=$("answer");if(a){a.oninput=()=>{$("go").disabled=!a.value.trim()};a.onkeydown=e=>{if(e.key==="Enter"&&!$("go").disabled)checkAnswer()};a.focus()}},0);
+ }else{
+   const choices=shuffle([q.b,...shuffle(lesson.items.filter(x=>x!==q).map(x=>x.b)).slice(0,3)]);
+   html+=`<div class="q">Elige la traducción correcta</div><div class="big">${escapeHTML(q.a)} <button class="spk" id="speak" title="Escuchar">🔊</button></div><div class="opts">${choices.map((c,i)=>`<button class="opt" data-choice="${i}">${escapeHTML(c)}</button>`).join("")}</div>`;
+   setTimeout(()=>{let s=$("speak");if(s)s.onclick=()=>say(q.a)},0);
+ }
+ $("area").innerHTML=html;
+ $("area").querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>{if(lesson.locked)return;lesson.selected=b.textContent;lesson.choiceButton=b;$("area").querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");$("go").disabled=false});
 }
-function rPick(e){
-  $("area").innerHTML=`<div class="q">${e.q}</div><div class="big">${e.big||""}${e.say?'<button class="spk" id="sp">🔊</button>':""}</div><div class="opts">${e.o.map(o=>`<button class="opt">${o}</button>`).join("")}</div>`;
-  let sel=-1;const bs=[...document.querySelectorAll("#area .opt")];
-  bs.forEach((b,i)=>b.onclick=()=>{bs.forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=i;ready(true)});
-  if(e.say){$("sp").onclick=()=>say(e.say);if(e.auto)say(e.say)}
-  chk=()=>{bs.forEach((b,i)=>{if(e.o[i]===e.a)b.classList.add("right");else if(i===sel)b.classList.add("wrong")});return{ok:e.o[sel]===e.a,right:e.a}};
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function checkAnswer(){
+ if(!lesson||lesson.locked)return;
+ const q=lesson.items[lesson.step],input=$("answer"),answer=input?input.value:lesson.selected;
+ if(!answer||!answer.trim())return;
+ lesson.locked=true;
+ const ok=norm(answer)===norm(q.b);
+ if(input)input.disabled=true;
+ $("area").querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(norm(b.textContent)===norm(q.b))b.classList.add("right");else if(b.classList.contains("sel")&&!ok)b.classList.add("wrong")});
+ if(ok){lesson.correct++;addXP(5);$("fb").className="fb ok";$("fb").textContent="¡Correcto! +5 XP 🎉";}else{lesson.hearts--;$("fb").className="fb no";$("fb").textContent="Casi. La respuesta correcta es: "+q.b+"."; }
+ $("hearts").textContent="❤️".repeat(lesson.hearts)+"🖤".repeat(3-lesson.hearts);$("go").disabled=false;$("go").textContent=(lesson.step===lesson.items.length-1||lesson.hearts===0)?"Terminar":"Continuar";updateStats();
 }
-function rTr(e){
-  $("area").innerHTML=`<div class="q">${e.q}</div><div class="big">${e.big}${e.say?'<button class="spk" id="sp">🔊</button>':""}</div><input class="txt" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe aquí">`;
-  const ti=$("ti");ti.focus();ti.oninput=()=>ready(ti.value.trim()!=="");
-  if(e.say)$("sp").onclick=()=>say(e.say);
-  chk=()=>({ok:norm(ti.value)===norm(e.a),right:e.a});
+function nextQuestion(){
+ if(!lesson.locked)return;
+ if(lesson.hearts===0||lesson.step===lesson.items.length-1){finishLesson();return}
+ lesson.step++;renderQuestion();
 }
-function rOrder(e){
-  let bank=sh(e.t.split(" ").map((w,i)=>({w,i}))),ans=[];
-  $("area").innerHTML=`<div class="q">Traduce: «${e.s}»</div><div class="ans" id="aw"></div><div class="bank" id="bw"></div>`;
-  const draw=()=>{
-    $("aw").innerHTML=ans.map(x=>`<button class="w" data-i="${x.i}">${x.w}</button>`).join("");
-    $("bw").innerHTML=bank.map(x=>`<button class="w" data-i="${x.i}">${x.w}</button>`).join("");
-    $("aw").querySelectorAll("button").forEach(b=>b.onclick=()=>{const x=ans.find(y=>y.i==b.dataset.i);ans=ans.filter(y=>y!==x);bank.push(x);draw()});
-    $("bw").querySelectorAll("button").forEach(b=>b.onclick=()=>{const x=bank.find(y=>y.i==b.dataset.i);bank=bank.filter(y=>y!==x);ans.push(x);draw()});
-    ready(ans.length>0);
-  };
-  draw();
-  chk=()=>({ok:norm(ans.map(x=>x.w).join(" "))===norm(e.t),right:e.t});
+function finishLesson(){
+ const total=lesson.items.length,percent=Math.round(lesson.correct/total*100),key=S.lang+"_"+lesson.index;
+ if(lesson.correct>0)S.done[key]=Math.max(S.done[key]||0,lesson.correct*5);
+ if(S.last!==today()){S.streak=S.last===new Date(Date.now()-86400000).toDateString()?S.streak+1:1;S.last=today()}
+ save();updateStats();show("end");
+ $("end").innerHTML=`<div class="big">${percent>=80?"🏆":percent>=50?"🌟":"💪"}</div><h1>${percent>=80?"¡Excelente trabajo!":percent>=50?"¡Buen esfuerzo!":"¡A seguir practicando!"}</h1><p class="muted">Has terminado la unidad ${escapeHTML(lesson.title)}.</p><div class="card"><h2>${lesson.correct} de ${total} respuestas correctas</h2><div class="bar"><i style="width:${percent}%"></i></div><p><b>${percent}% de aciertos</b></p><p>⭐ Experiencia total: ${S.xp} XP</p></div><button class="btn" id="again">Repetir unidad</button><button class="btn sec" id="back">Volver a las unidades</button>`;
+ $("again").onclick=()=>startLesson(lesson.index);$("back").onclick=renderHome;
 }
-function rMatch(e){
-  const A=sh(e.p.map((p,i)=>({i,x:p[0]}))),B=sh(e.p.map((p,i)=>({i,x:p[1]})));
-  let sel=null,left=e.p.length;
-  $("area").innerHTML=`<div class="q">Une cada palabra con su significado</div><div class="mt"><div>${A.map((x,j)=>`<button class="opt" data-s="0" data-j="${j}">${x.x}</button>`).join("")}</div><div>${B.map((x,j)=>`<button class="opt" data-s="1" data-j="${j}">${x.x}</button>`).join("")}</div></div>`;
-  document.querySelectorAll(".mt .opt").forEach(b=>b.onclick=()=>{
-    if(b.classList.contains("right")||LS.h<=0)return;
-    const side=+b.dataset.s,x=(side?B:A)[+b.dataset.j];
-    if(sel&&sel.side===side){sel.b.classList.remove("sel");sel=null}
-    if(!sel){sel={b,side,x};b.classList.add("sel");if(!side)say(x.x);return}
-    if(sel.x.i===x.i){[sel.b,b].forEach(y=>{y.classList.remove("sel");y.classList.add("right")});sel=null;beep(660);if(--left===0)ready(true)}
-    else{const sb=sel.b;b.classList.add("wrong");setTimeout(()=>{b.classList.remove("wrong");sb.classList.remove("sel")},500);sel=null;LS.errs++;LS.h--;$("hearts").textContent="❤️ "+LS.h;beep(200,.25);if(LS.h<=0)ready(true)}
-  });
-  chk=()=>({ok:left===0,right:""});
-}
-$("go").onclick=()=>{
-  if(LS.done){if(LS.h<=0)return fin(true);LS.k++;return next()}
-  const r=chk(),e=LS.e;LS.done=true;
-  document.querySelectorAll("#area .opt,#area .w,#area input").forEach(b=>b.disabled=true);
-  if(r.ok){LS.ok++;LS.gain+=10;xp(10);beep(660);if(!e.r&&e.p&&S.fails[S.lang])delete S.fails[S.lang][e.p.join("|")]}
-  else{if(e.k!=="match"){LS.h--;LS.errs++;if(!e.r)LS.q.push({...e,r:1});if(e.p){(S.fails[S.lang]=S.fails[S.lang]||{})[e.p.join("|")]=1;save()}}beep(200,.25)}
-  $("hearts").textContent="❤️ "+LS.h;
-  $("fb").className="fb "+(r.ok?"ok":"no");
-  $("fb").innerHTML=r.ok?"✅ ¡Correcto! +10 XP":(r.right?"❌ Respuesta correcta: <b>"+r.right+"</b>":"💔 Te quedaste sin vidas");
-  $("go").textContent="Continuar";
-};
-document.onkeydown=ev=>{if(ev.key==="Enter"&&ev.target.tagName!=="BUTTON"&&!$("lesson").classList.contains("hidden")&&!$("go").disabled)$("go").click()};
-$("quit").onclick=home;
-function fin(failed){
-  show("end");
-  if(LS.h<=0||failed){$("end").innerHTML=`<div class="end"><div class="big">💔</div><h2>Te quedaste sin vidas</h2><p>Repasa y vuelve a intentarlo.</p><button class="btn" id="b">Volver</button></div>`;$("b").onclick=home;return}
-  const acc=Math.round(LS.ok/(LS.ok+LS.errs)*100),bonus=LS.errs===0?20:0;
-  if(bonus){xp(bonus);LS.gain+=bonus}
-  if(S.last!==today()){S.streak=S.last===yday()?S.streak+1:1;S.last=today()}
-  const d=S.done[S.lang]=S.done[S.lang]||{};if(LS.ui>=0)d[LS.ui]=Math.max(d[LS.ui]||0,acc);save();
-  $("end").innerHTML=`<div class="end"><div class="big">🎉</div><h2>¡Lección completada!</h2><p>${stars(acc)} · ${acc}% de acierto · +${LS.gain} XP${bonus?" (incluye bonus perfecto)":""}<br>🔥 Racha: ${S.streak} día(s)</p><button class="btn" id="b">Continuar</button></div>`;
-  $("b").onclick=home;
-}
-home();
+$("go").onclick=()=>{if(!lesson)return;if(!lesson.locked)checkAnswer();else nextQuestion()};
+$("quit").onclick=()=>{if(confirm("¿Quieres salir de la lección? Perderás el progreso de esta lección.")){lesson=null;renderHome()}};
+renderHome();
 </script>
 </body>
 </html>
