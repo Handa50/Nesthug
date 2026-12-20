@@ -52,6 +52,10 @@ input.txt{width:100%;padding:15px;font-size:19px;border:2px solid var(--line);bo
 .x{background:none;border:0;font-size:22px;color:var(--muted)}
 .end{text-align:center;padding-top:30px;animation:pop .4s}.end .big{justify-content:center;font-size:76px}
 .stg{margin:22px 4px 10px;font-weight:900;font-size:15px;color:var(--g);text-transform:uppercase;letter-spacing:.8px}.stg small{display:block;color:var(--muted);font-weight:600;text-transform:none;letter-spacing:0;margin-top:3px}.pips{letter-spacing:3px;color:var(--p)}.unit.done .ic{border-color:var(--ok);box-shadow:0 4px 0 #15803d}.unit.ex{border-style:dashed}
+.tabs{display:flex;gap:6px;margin:4px 0 14px;background:var(--card);padding:5px;border-radius:18px;border:2px solid var(--line)}.tab{flex:1;padding:10px 4px;border:0;border-radius:13px;background:transparent;font-weight:800;font-size:14px;color:var(--muted)}.tab.on{background:linear-gradient(135deg,var(--p),var(--g));color:#fff}
+.row{display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:8px;background:var(--card);border:2px solid var(--line);border-radius:16px}.row small,.muted{color:var(--muted)}.spk.sm{width:40px;height:40px;font-size:16px;flex:none}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.bd{padding:14px;border-radius:18px;border:2px solid var(--p);background:var(--card);text-align:center}.bd.off{opacity:.35;filter:grayscale(1);border-color:var(--line)}.bd b{display:block;margin-top:4px;font-size:14px}.bd span{font-size:36px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stat div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;text-align:center;color:var(--muted)}.stat b{display:block;font-size:24px;color:var(--text)}
 .hidden{display:none}
 </style>
 </head>
@@ -273,7 +277,7 @@ nl:["<b>Artículos:</b> de y het.","<b>Verbo:</b> va en segunda posición, como 
 ro:["<b>Artículo:</b> se pega al final (casă → casa).","<b>Géneros:</b> masculino, femenino y neutro.","<b>Ser:</b> a fi (eu sunt = yo soy)."],
 sv:["<b>Géneros:</b> en y ett.","<b>Verbos:</b> no cambian según la persona (jag är, du är).","<b>Artículo definido:</b> va al final (hus → huset)."],
 eo:["<b>Terminaciones:</b> sustantivo -o, adjetivo -a, adverbio -e.","<b>Plural:</b> se añade -j (kato → katoj).","<b>Verbos:</b> presente -as, pasado -is, futuro -os."]};
-function gram(){if(S.lang!=="dk")return sh(GQ[S.lang]||[]).map(x=>({k:"pick",q:"Gramática: "+x[0],big:"",a:x[1],o:sh([x[1],x[2],x[3]])}));
+function gram(){if(S.lang==="eo")return geo();if(S.lang!=="dk")return sh(GQ[S.lang]||[]).map(x=>({k:"pick",q:"Gramática: "+x[0],big:"",a:x[1],o:sh([x[1],x[2],x[3]])}));
   const V=["Thalan","Varek","Kador","Zarth","Zakar","Mave","Thur","Darak","Kavor","Nakar","Murum","Veth","Thorin"],P=["Ar","Tar","Uth","Arak","Uthar"],N=[["Mora","Moran"],["Mira","Miran"],["Ama","Aman"],["Atho","Athon"],["Nara","Naran"]];
   const r=a=>a[Math.random()*a.length|0],q=[];
   for(let i=0;i<10;i++){const v=r(V),p=r(P),n=r(N),t=i%5;
@@ -319,6 +323,38 @@ function path(){
     h+=`<button class="unit ex" ${all?"":"disabled"} data-i="${-100-s}" style="--o:0px"><span class="ic">${all?"🏆":"🔒"}</span><span><b>Examen de la etapa ${s+1}</b><br><small>${best!==undefined?"Mejor: "+best+"%":all?"12 preguntas · gana tu trofeo":"Completa las 4 unidades"}</small></span></button>`}
   return h}
 
+/* ===== PESTAÑAS: DICCIONARIO Y LOGROS · TARJETA DE PALABRAS NUEVAS · PRÁCTICA DE ESPERANTO ===== */
+let TAB="learn";
+const tabs=()=>`<div class="tabs">${[["learn","📚 Aprender"],["dic","🔎 Diccionario"],["log","🏅 Logros"]].map(t=>`<button class="tab ${TAB===t[0]?"on":""}" data-t="${t[0]}">${t[1]}</button>`).join("")}</div>`;
+const hdr=()=>`<div class="top"><div class="logo">🪺 Nesthug</div><div class="stats"><span>🔥 ${S.streak}</span><span>⭐ ${S.xp}</span></div></div><div class="langs">${Object.keys(D).map(k=>`<button class="chip ${k===S.lang?"on":""}" data-l="${k}">${D[k].f} ${D[k].n}</button>`).join("")}</div>${tabs()}`;
+const bind=()=>{document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();home()});document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{TAB=b.dataset.t;home()})};
+function dic(q=""){
+  const all=L().u.flatMap(u=>pairs(u[2]).map(p=>[p[0],p[1],u[0]])),n=norm(q);
+  const r=(n?all.filter(p=>norm(p[0]).includes(n)||norm(p[1]).includes(n)):all).slice(0,80);
+  $("home").innerHTML=hdr()+`<input class="txt" id="sq" placeholder="Busca en ${L().n} o en español…" autocomplete="off"><p class="muted">${all.length} entradas · mostrando ${r.length}</p>`+r.map((p,i)=>`<div class="row"><button class="spk sm" data-s="${i}">🔊</button><span><b>${p[0]}</b><br><small>${p[1]} · ${p[2]}</small></span></div>`).join("");
+  bind();$("sq").value=q;
+  document.querySelectorAll(".row .spk").forEach(b=>b.onclick=()=>say(r[+b.dataset.s][0]));
+  $("sq").oninput=function(){const v=this.value;dic(v);const j=$("sq");j.focus();j.setSelectionRange(v.length,v.length)};
+}
+function logros(){
+  const lv=S.lv||{},units=Object.values(lv).reduce((a,o)=>a+Object.values(o).filter(v=>v>=3).length,0),
+  stg=Object.values(S.stg||{}).some(o=>Object.values(o).some(v=>v>=90)),ex=Object.values(S.exam||{}).some(v=>v>=9),dk=Object.values(lv.dk||{}).some(v=>v>=3);
+  const B=[["🚀","Primera lección",S.xp>0],["🔥","Racha de 3 días",S.streak>=3],["⭐","100 XP",S.xp>=100],["💎","500 XP",S.xp>=500],["📚","5 unidades completadas",units>=5],["🌍","2 idiomas practicados",Object.keys(lv).length>=2],["🏆","Etapa con 90 % o más",stg],["📝","Examen con nota 9 o más",ex],["🐉","Primera unidad de Drakthar",dk],["🧠","25 unidades completadas",units>=25]];
+  $("home").innerHTML=hdr()+`<div class="stat"><div><b>${Math.floor(S.xp/100)+1}</b>Nivel</div><div><b>${S.xp}</b>XP</div><div><b>${S.streak}</b>Racha</div></div><div class="badges">${B.map(b=>`<div class="bd ${b[2]?"":"off"}"><span>${b[0]}</span><b>${b[1]}</b></div>`).join("")}</div><p class="muted">${units} unidades completadas · ${B.filter(b=>b[2]).length}/${B.length} logros</p>`;
+  bind();
+}
+function rIntro(e){
+  $("area").innerHTML=`<div class="q">Palabras nuevas</div><div class="intro">${e.p.map((p,i)=>`<div class="row"><button class="spk sm" data-s="${i}">🔊</button><span><b>${p[0]}</b><br><small>${p[1]}</small></span></div>`).join("")}</div>`;
+  document.querySelectorAll(".intro .spk").forEach(b=>b.onclick=()=>say(e.p[+b.dataset.s][0]));
+  $("go").textContent="¡Entendido!";ready(true);chk=()=>({skip:1});
+}
+function geo(){
+  const V=[["manĝi","comer"],["trinki","beber"],["paroli","hablar"],["dormi","dormir"],["legi","leer"],["skribi","escribir"]],N=["kato","hundo","pomo","birdo","pano","akvo"],r=a=>a[Math.random()*a.length|0],q=[];
+  for(let i=0;i<10;i++){const v=r(V),n=r(N),t=i%4,b=v[0].slice(0,-1);
+    q.push(t===0?{k:"tr",q:"Presente (-as) de «"+v[0]+"»",big:v[0],a:b+"as"}:t===1?{k:"tr",q:"Pasado (-is) de «"+v[0]+"»",big:v[0],a:b+"is"}:t===2?{k:"tr",q:"Futuro (-os) de «"+v[0]+"»",big:v[0],a:b+"os"}:{k:"tr",q:"Plural (-j) de «"+n+"»",big:n,a:n+"j"})}
+  return sh(q);
+}
+
 /* ===== UTILIDADES ===== */
 const K="lingonest2",$=i=>document.getElementById(i);
 let S={lang:"en",xp:0,streak:0,last:"",day:"",dxp:0,done:{},fails:{}},LS,chk;
@@ -338,14 +374,14 @@ let ac;const beep=(f,d=.12)=>{try{ac=ac||new AudioContext();const o=ac.createOsc
 
 /* ===== INICIO ===== */
 function home(){document.body.dataset.l=S.lang;
-  show("home");if(S.day!==today()){S.day=today();S.dxp=0}
+  show("home");if(TAB==="dic")return dic();if(TAB==="log")return logros();if(S.day!==today()){S.day=today();S.dxp=0}
   const dn=S.done[S.lang]||{},g=Math.min(S.dxp,50),nf=Object.keys(S.fails[S.lang]||{}).length;
   $("home").innerHTML=`<div class="top"><div class="logo">🪺 Nesthug</div><div class="stats"><span>🔥 ${S.streak}</span><span>⭐ ${S.xp}</span></div></div>
   <div class="langs">${Object.keys(D).map(k=>`<button class="chip ${k===S.lang?"on":""}" data-l="${k}">${D[k].f} ${D[k].n}</button>`).join("")}</div>
-  <div class="card"><b>Nivel ${Math.floor(S.xp/100)+1}</b> · Meta diaria: ${g}/50 XP<div class="bar"><i style="width:${g*2}%"></i></div></div>
+  ${tabs()}<div class="card"><b>Nivel ${Math.floor(S.xp/100)+1}</b> · Meta diaria: ${g}/50 XP<div class="bar"><i style="width:${g*2}%"></i></div></div>
   <details class="card"><summary><b>📖 Gramática</b></summary>${(S.lang==="dk"?GR:GRL[S.lang]||[]).map(x=>`<p>${x}</p>`).join("")}</details><button class="unit" id="tg"><span class="ic">🧪</span><span><b>Taller de gramática</b><br><small>${S.lang==="dk"?"Pasado, futuro, negación, plural y posesivo":"Practica las reglas de este idioma"}</small></span></button><button class="unit" id="pr"><span class="ic">🎲</span><span><b>Práctica libre</b><br><small>8 ejercicios al azar con todo el vocabulario</small></span></button><button class="unit" id="tf"><span class="ic">✍️</span><span><b>Traducir frases</b><br><small>Solo frases completas de este idioma</small></span></button><button class="unit" id="ex"><span class="ic">📝</span><span><b>Examen</b><br><small>15 preguntas, sin repetir · mejor nota: ${(S.exam||{})[S.lang]||"—"}/10</small></span></button>${nf?`<button class="unit" id="rf"><span class="ic">🔁</span><span><b>Repasar fallos</b><br><small>${nf} palabra(s) por repasar</small></span></button>`:""}${path()}
   <button class="btn sec" id="rs">Reiniciar progreso</button>`;
-  document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();home()});
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{TAB=b.dataset.t;home()});document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();home()});
   document.querySelectorAll(".unit").forEach(b=>b.onclick=()=>start(+b.dataset.i,Math.min(lvOf(+b.dataset.i),2)));$("pr").onclick=()=>start(-1);if($("tg"))$("tg").onclick=()=>start(-5);$("tf").onclick=()=>start(-4);$("ex").onclick=()=>start(-3);if($("rf"))$("rf").onclick=()=>start(-2);
   $("rs").onclick=()=>{if(confirm("¿Borrar todo tu progreso?")){S={lang:S.lang,xp:0,streak:0,last:"",day:"",dxp:0,done:{},fails:{}};save();home()}};
 }
@@ -354,7 +390,7 @@ function home(){document.body.dataset.l=S.lang;
 function build(ui,lvl){if(ui===-5)return gram();
   const pool=L().u.flatMap(u=>pairs(u[2])),ps=ui<=-100?sh(stagePairs(-100-ui)).slice(0,12):ui===-2?sh(Object.keys(S.fails[S.lang]||{})).slice(0,8).map(x=>x.split("|")):ui===-3?sh(pool).slice(0,15):ui===-4?sh(pool.filter(p=>p[0].split(" ").length>2)).slice(0,8):ui<0?sh(pool).slice(0,8):lvPairs(pairs(L().u[ui][2]),lvl);
   const dis=(a,i)=>sh([...new Set(pool.map(p=>p[i]))].filter(x=>x!==a)).slice(0,3);
-  const q=[{k:"match",p:sh(ps).slice(0,4)}];
+  const q=ui>=0&&lvl<2?[{k:"intro",p:ps},{k:"match",p:sh(ps).slice(0,4)}]:[{k:"match",p:sh(ps).slice(0,4)}];
   sh(ps).forEach(([t,s])=>{
     const ks=t.split(" ").length>2?["order","pick","tr","dict"]:["pick","pick2","listen","tr","dict"],k=ks[Math.random()*ks.length|0];
     q.push(k==="pick"?{k:"pick",q:"Traduce esta palabra",big:t,say:t,a:s,o:sh([s,...dis(s,1)])}
@@ -372,7 +408,7 @@ function next(){
   const e=LS.e=LS.q[LS.k];LS.done=false;
   $("fb").className="fb hidden";$("go").textContent="Comprobar";ready(false);
   $("prog").style.width=(LS.k/LS.q.length*100)+"%";$("hearts").textContent=hp();
-  ({pick:rPick,tr:rTr,order:rOrder,match:rMatch})[e.k](e);
+  ({pick:rPick,tr:rTr,order:rOrder,match:rMatch,intro:rIntro})[e.k](e);
 }
 function rPick(e){
   $("area").innerHTML=`<div class="q">${e.q}</div><div class="big">${e.big||""}${e.say?'<button class="spk" id="sp">🔊</button>':""}</div><div class="opts">${e.o.map(o=>`<button class="opt">${o}</button>`).join("")}</div>`;
@@ -416,7 +452,7 @@ function rMatch(e){
 }
 $("go").onclick=()=>{
   if(LS.done){if(LS.h<=0)return fin(true);LS.k++;return next()}
-  const r=chk(),e=LS.e;LS.done=true;
+  const r=chk(),e=LS.e;LS.done=true;if(r.skip){LS.k++;return next()}
   document.querySelectorAll("#area .opt,#area .w,#area input").forEach(b=>b.disabled=true);
   if(r.ok){LS.ok++;LS.gain+=10;xp(10);beep(660);if(!e.r&&e.p&&S.fails[S.lang])delete S.fails[S.lang][e.p.join("|")]}
   else{if(e.k!=="match"){LS.h--;LS.errs++;if(!e.r&&!isEx(LS.ui))LS.q.push({...e,r:1});if(e.p){(S.fails[S.lang]=S.fails[S.lang]||{})[e.p.join("|")]=1;save()}}beep(200,.25)}
