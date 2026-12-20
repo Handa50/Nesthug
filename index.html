@@ -51,6 +51,7 @@ input.txt{width:100%;padding:15px;font-size:19px;border:2px solid var(--line);bo
 .fb.ok{background:color-mix(in srgb,var(--ok) 26%,var(--card))}.fb.no{background:color-mix(in srgb,var(--bad) 26%,var(--card))}
 .x{background:none;border:0;font-size:22px;color:var(--muted)}
 .end{text-align:center;padding-top:30px;animation:pop .4s}.end .big{justify-content:center;font-size:76px}
+.stg{margin:22px 4px 10px;font-weight:900;font-size:15px;color:var(--g);text-transform:uppercase;letter-spacing:.8px}.stg small{display:block;color:var(--muted);font-weight:600;text-transform:none;letter-spacing:0;margin-top:3px}.pips{letter-spacing:3px;color:var(--p)}.unit.done .ic{border-color:var(--ok);box-shadow:0 4px 0 #15803d}.unit.ex{border-style:dashed}
 .hidden{display:none}
 </style>
 </head>
@@ -272,7 +273,7 @@ nl:["<b>Artículos:</b> de y het.","<b>Verbo:</b> va en segunda posición, como 
 ro:["<b>Artículo:</b> se pega al final (casă → casa).","<b>Géneros:</b> masculino, femenino y neutro.","<b>Ser:</b> a fi (eu sunt = yo soy)."],
 sv:["<b>Géneros:</b> en y ett.","<b>Verbos:</b> no cambian según la persona (jag är, du är).","<b>Artículo definido:</b> va al final (hus → huset)."],
 eo:["<b>Terminaciones:</b> sustantivo -o, adjetivo -a, adverbio -e.","<b>Plural:</b> se añade -j (kato → katoj).","<b>Verbos:</b> presente -as, pasado -is, futuro -os."]};
-function gram(){
+function gram(){if(S.lang!=="dk")return sh(GQ[S.lang]||[]).map(x=>({k:"pick",q:"Gramática: "+x[0],big:"",a:x[1],o:sh([x[1],x[2],x[3]])}));
   const V=["Thalan","Varek","Kador","Zarth","Zakar","Mave","Thur","Darak","Kavor","Nakar","Murum","Veth","Thorin"],P=["Ar","Tar","Uth","Arak","Uthar"],N=[["Mora","Moran"],["Mira","Miran"],["Ama","Aman"],["Atho","Athon"],["Nara","Naran"]];
   const r=a=>a[Math.random()*a.length|0],q=[];
   for(let i=0;i<10;i++){const v=r(V),p=r(P),n=r(N),t=i%5;
@@ -286,6 +287,38 @@ function gram(){
 }
 function boom(){for(let i=0;i<45;i++){const s=document.createElement("span");s.textContent=["🎉","✨","⭐","🔥","💜"][i%5];s.className="cf";s.style.cssText="left:"+Math.random()*100+"vw;animation-delay:"+Math.random()*.7+"s;font-size:"+(16+Math.random()*22)+"px";document.body.appendChild(s);setTimeout(()=>s.remove(),3300)}}
 
+/* ===== MÁS LECCIONES: RUMANO, SUECO, ESPERANTO ===== */
+D.ro.u.push(U(C,"Roșu|Rojo;Albastru|Azul;Galben|Amarillo;Negru|Negro;Alb|Blanco;Portocaliu|Naranja"),U(F,"Mamă|Madre;Tată|Padre;Frate|Hermano;Soră|Hermana;Bunic|Abuelo;Prieten|Amigo"),U(VB,"A mânca|Comer;A bea|Beber;A vorbi|Hablar;A dormi|Dormir;A scrie|Escribir;A citi|Leer"),U(BD,"Cap|Cabeza;Mână|Mano;Ochi|Ojo;Gură|Boca;Picior|Pie;Inimă|Corazón"),U(TM,"Azi|Hoy;Mâine|Mañana;Ieri|Ayer;Zi|Día;Noapte|Noche;Săptămână|Semana"),U(PR,"Ce|Qué;Cine|Quién;Unde|Dónde;Când|Cuándo;De ce|Por qué;Cum|Cómo"));
+D.sv.u.push(U(C,"Röd|Rojo;Blå|Azul;Grön|Verde;Gul|Amarillo;Svart|Negro;Vit|Blanco"),U(F,"Mamma|Madre;Pappa|Padre;Bror|Hermano;Syster|Hermana;Morfar|Abuelo;Vän|Amigo"),U(VB,"Äta|Comer;Dricka|Beber;Prata|Hablar;Sova|Dormir;Skriva|Escribir;Läsa|Leer"),U(BD,"Huvud|Cabeza;Hand|Mano;Öga|Ojo;Mun|Boca;Fot|Pie;Hjärta|Corazón"),U(TM,"Idag|Hoy;Imorgon|Mañana;Igår|Ayer;Dag|Día;Natt|Noche;Vecka|Semana"),U(PR,"Vad|Qué;Vem|Quién;Var|Dónde;När|Cuándo;Varför|Por qué;Hur|Cómo"));
+D.eo.u.push(U(C,"Ruĝa|Rojo;Blua|Azul;Verda|Verde;Flava|Amarillo;Nigra|Negro;Blanka|Blanco"),U(F,"Patrino|Madre;Patro|Padre;Frato|Hermano;Fratino|Hermana;Avo|Abuelo;Amiko|Amigo"),U(VB,"Manĝi|Comer;Trinki|Beber;Paroli|Hablar;Dormi|Dormir;Skribi|Escribir;Legi|Leer"),U(BD,"Kapo|Cabeza;Okulo|Ojo;Buŝo|Boca;Piedo|Pie;Koro|Corazón;Nazo|Nariz"),U(TM,"Hodiaŭ|Hoy;Morgaŭ|Mañana;Hieraŭ|Ayer;Tago|Día;Nokto|Noche;Semajno|Semana"),U(PR,"Kio|Qué;Kiu|Quién;Kie|Dónde;Kiam|Cuándo;Kial|Por qué;Kiel|Cómo"));
+/* ===== PREGUNTAS DE GRAMÁTICA (Drakthar usa el generador de gram()) ===== */
+const GQ={
+en:[["Pasado de «walk»","walked","walking","walks"],["Elige la frase correcta","I am hungry","I have hungry","I am hunger"],["Plural de «child»","children","childs","childes"],["Orden correcto","a red car","a car red","red a car"]],
+fr:[["Artículo de «maison»","la","le","les"],["Negación de «Je parle»","Je ne parle pas","Je pas parle","Je ne pas parle"],["Plural de «cheval»","chevaux","chevals","chevales"],["¿Cómo se dice «tengo hambre»?","J'ai faim","Je suis faim","Je fais faim"]],
+de:[["Artículo de «Haus»","das","der","die"],["Elige la frase correcta","Ich habe Hunger","Ich bin Hunger","Ich habe hungrig"],["Plural de «Kind»","Kinder","Kinds","Kinden"],["Mayúsculas: ¿cuál es correcta?","Das Buch ist gut","Das buch ist gut","das Buch ist gut"]],
+it:[["Artículo de «libro»","il","la","le"],["Plural de «libro»","libri","libre","libros"],["Negación de «Capisco»","Non capisco","Capisco non","No capisco"],["¿Cómo se dice «tengo hambre»?","Ho fame","Sono fame","Ho affamato"]],
+pt:[["Negación de «Entendo»","Não entendo","Entendo não","Nunca entendo"],["Plural de «cão»","cães","cãos","cões"],["Elige la frase correcta","Eu amo você","Eu amar você","Eu amas você"],["Futuro de «falar» (yo)","falarei","falarão","falava"]],
+ca:[["Plural de «el llibre»","els llibres","les llibres","el llibres"],["Pasado de «menjar» (yo)","vaig menjar","vaig menjo","menjat vaig"],["Artículo de «casa»","la","el","els"],["¿Cómo se dice «te quiero»?","T'estimo","Et quiero","T'estim"]],
+eu:[["¿Dónde va el verbo?","Al final de la frase","Al principio","Siempre en medio"],["«Maite zaitut» significa","Te quiero","Tengo hambre","No entiendo"],["«Ez dut ulertzen» significa","No entiendo","No quiero","No tengo"],["¿Hay género gramatical?","No","Sí, dos géneros","Sí, tres géneros"]],
+nl:[["Artículo de «huis»","het","de","den"],["Diminutivo de «huis»","huisje","huisen","huisie"],["El verbo de la frase principal va en…","2.ª posición","última posición","1.ª posición"],["¿Cómo se dice «te quiero»?","Ik hou van je","Ik ben van je","Ik doe van je"]],
+ro:[["Artículo definido de «casă»","casa","o casă","casal"],["Yo soy","Eu sunt","Eu este","Eu sunteți"],["¿Cómo se dice «no entiendo»?","Nu înțeleg","Înțeleg nu","Nu înțelegi"],["Géneros en rumano","Masculino, femenino y neutro","Solo masculino y femenino","No tiene género"]],
+sv:[["Artículo de «hus»","ett","en","et"],["«Hus» con artículo definido","huset","hus en","enhus"],["¿Cambia el verbo según la persona?","No (jag är, du är)","Sí, como en español","Solo en plural"],["¿Cómo se dice «te quiero»?","Jag älskar dig","Jag älskar du","Jag är älskar dig"]],
+eo:[["Terminación de un sustantivo","-o","-a","-e"],["Plural de «kato»","katoj","katos","katoas"],["Presente de «paroli»","parolas","parolis","parolos"],["Futuro de «paroli»","parolos","parolas","parolis"]]};
+/* ===== ETAPAS Y LECCIONES (estilo Duolingo) ===== */
+const STG=4,isEx=u=>u===-3||u<=-100;
+const lvOf=i=>{const l=(S.lv||{})[S.lang];return l&&l[i]!==undefined?l[i]:((S.done[S.lang]||{})[i]!==undefined?3:0)};
+const stagePairs=s=>L().u.slice(s*STG,s*STG+STG).flatMap(u=>pairs(u[2]));
+const lvPairs=(a,l)=>a.length<6||l===2||l===undefined?a:l===0?a.slice(0,Math.ceil(a.length/2)):a.slice(Math.floor(a.length/2));
+function path(){
+  const us=L().u,ns=Math.ceil(us.length/STG);let h="";
+  for(let s=0;s<ns;s++){
+    const a=s*STG,b=Math.min(a+STG,us.length),all=us.slice(a,b).every((u,k)=>lvOf(a+k)>=3),best=((S.stg||{})[S.lang]||{})[s];
+    h+=`<div class="stg">Etapa ${s+1}<small>${us.slice(a,b).map(u=>u[0]).join(" · ")}</small></div>`;
+    for(let i=a;i<b;i++){const lv=lvOf(i),open=i===0||lvOf(i-1)>=3;
+      h+=`<button class="unit ${lv>=3?"done":""}" ${open?"":"disabled"} data-i="${i}" style="--o:${[0,34,56,34][i%4]}px"><span class="ic">${open?us[i][1]:"🔒"}</span><span><b>${us[i][0]}</b><br><small><span class="pips">${[0,1,2].map(k=>k<lv?"●":"○").join("")}</span> ${lv>=3?"Completada · repasar":open?"Lección "+(lv+1)+" de 3":"Bloqueada"}</small></span></button>`}
+    h+=`<button class="unit ex" ${all?"":"disabled"} data-i="${-100-s}" style="--o:0px"><span class="ic">${all?"🏆":"🔒"}</span><span><b>Examen de la etapa ${s+1}</b><br><small>${best!==undefined?"Mejor: "+best+"%":all?"12 preguntas · gana tu trofeo":"Completa las 4 unidades"}</small></span></button>`}
+  return h}
+
 /* ===== UTILIDADES ===== */
 const K="lingonest2",$=i=>document.getElementById(i);
 let S={lang:"en",xp:0,streak:0,last:"",day:"",dxp:0,done:{},fails:{}},LS,chk;
@@ -298,7 +331,7 @@ const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();
 const stars=a=>a>=90?"⭐⭐⭐":a>=70?"⭐⭐":"⭐";
 const show=id=>["home","lesson","end"].forEach(x=>$(x).classList.toggle("hidden",x!==id));
-const hp=()=>LS.ui===-3?"📝 Examen":"❤️ "+LS.h;const ready=v=>$("go").disabled=!v;
+const hp=()=>isEx(LS.ui)?"📝 Examen":"❤️ "+LS.h;const ready=v=>$("go").disabled=!v;
 const xp=n=>{if(S.day!==today()){S.day=today();S.dxp=0}S.xp+=n;S.dxp+=n;save()};
 const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=L().v;speechSynthesis.speak(u)}catch(e){}};
 let ac;const beep=(f,d=.12)=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
@@ -310,16 +343,16 @@ function home(){document.body.dataset.l=S.lang;
   $("home").innerHTML=`<div class="top"><div class="logo">🪺 Nesthug</div><div class="stats"><span>🔥 ${S.streak}</span><span>⭐ ${S.xp}</span></div></div>
   <div class="langs">${Object.keys(D).map(k=>`<button class="chip ${k===S.lang?"on":""}" data-l="${k}">${D[k].f} ${D[k].n}</button>`).join("")}</div>
   <div class="card"><b>Nivel ${Math.floor(S.xp/100)+1}</b> · Meta diaria: ${g}/50 XP<div class="bar"><i style="width:${g*2}%"></i></div></div>
-  <details class="card"><summary><b>📖 Gramática</b></summary>${(S.lang==="dk"?GR:GRL[S.lang]||[]).map(x=>`<p>${x}</p>`).join("")}</details>${S.lang==="dk"?`<button class="unit" id="tg"><span class="ic">🧪</span><span><b>Taller de gramática</b><br><small>Pasado, futuro, negación, plural y posesivo</small></span></button>`:""}<button class="unit" id="pr"><span class="ic">🎲</span><span><b>Práctica libre</b><br><small>8 ejercicios al azar con todo el vocabulario</small></span></button><button class="unit" id="tf"><span class="ic">✍️</span><span><b>Traducir frases</b><br><small>Solo frases completas de este idioma</small></span></button><button class="unit" id="ex"><span class="ic">📝</span><span><b>Examen</b><br><small>15 preguntas, sin repetir · mejor nota: ${(S.exam||{})[S.lang]||"—"}/10</small></span></button>${nf?`<button class="unit" id="rf"><span class="ic">🔁</span><span><b>Repasar fallos</b><br><small>${nf} palabra(s) por repasar</small></span></button>`:""}${L().u.map((u,i)=>{const open=i<2||dn[i-2]!==undefined;return `<button class="unit" ${open?"":"disabled"} data-i="${i}"><span class="ic">${open?u[1]:"🔒"}</span><span><b>${u[0]}</b><br><small>${dn[i]!==undefined?stars(dn[i])+" · "+dn[i]+"%":open?"Empezar":"Completa la anterior"}</small></span></button>`}).join("")}
+  <details class="card"><summary><b>📖 Gramática</b></summary>${(S.lang==="dk"?GR:GRL[S.lang]||[]).map(x=>`<p>${x}</p>`).join("")}</details><button class="unit" id="tg"><span class="ic">🧪</span><span><b>Taller de gramática</b><br><small>${S.lang==="dk"?"Pasado, futuro, negación, plural y posesivo":"Practica las reglas de este idioma"}</small></span></button><button class="unit" id="pr"><span class="ic">🎲</span><span><b>Práctica libre</b><br><small>8 ejercicios al azar con todo el vocabulario</small></span></button><button class="unit" id="tf"><span class="ic">✍️</span><span><b>Traducir frases</b><br><small>Solo frases completas de este idioma</small></span></button><button class="unit" id="ex"><span class="ic">📝</span><span><b>Examen</b><br><small>15 preguntas, sin repetir · mejor nota: ${(S.exam||{})[S.lang]||"—"}/10</small></span></button>${nf?`<button class="unit" id="rf"><span class="ic">🔁</span><span><b>Repasar fallos</b><br><small>${nf} palabra(s) por repasar</small></span></button>`:""}${path()}
   <button class="btn sec" id="rs">Reiniciar progreso</button>`;
   document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();home()});
-  document.querySelectorAll(".unit").forEach(b=>b.onclick=()=>start(+b.dataset.i));$("pr").onclick=()=>start(-1);if($("tg"))$("tg").onclick=()=>start(-5);$("tf").onclick=()=>start(-4);$("ex").onclick=()=>start(-3);if($("rf"))$("rf").onclick=()=>start(-2);
+  document.querySelectorAll(".unit").forEach(b=>b.onclick=()=>start(+b.dataset.i,Math.min(lvOf(+b.dataset.i),2)));$("pr").onclick=()=>start(-1);if($("tg"))$("tg").onclick=()=>start(-5);$("tf").onclick=()=>start(-4);$("ex").onclick=()=>start(-3);if($("rf"))$("rf").onclick=()=>start(-2);
   $("rs").onclick=()=>{if(confirm("¿Borrar todo tu progreso?")){S={lang:S.lang,xp:0,streak:0,last:"",day:"",dxp:0,done:{},fails:{}};save();home()}};
 }
 
 /* ===== LECCIÓN ===== */
-function build(ui){if(ui===-5)return gram();
-  const pool=L().u.flatMap(u=>pairs(u[2])),ps=ui===-2?sh(Object.keys(S.fails[S.lang]||{})).slice(0,8).map(x=>x.split("|")):ui===-3?sh(pool).slice(0,15):ui===-4?sh(pool.filter(p=>p[0].split(" ").length>2)).slice(0,8):ui<0?sh(pool).slice(0,8):pairs(L().u[ui][2]);
+function build(ui,lvl){if(ui===-5)return gram();
+  const pool=L().u.flatMap(u=>pairs(u[2])),ps=ui<=-100?sh(stagePairs(-100-ui)).slice(0,12):ui===-2?sh(Object.keys(S.fails[S.lang]||{})).slice(0,8).map(x=>x.split("|")):ui===-3?sh(pool).slice(0,15):ui===-4?sh(pool.filter(p=>p[0].split(" ").length>2)).slice(0,8):ui<0?sh(pool).slice(0,8):lvPairs(pairs(L().u[ui][2]),lvl);
   const dis=(a,i)=>sh([...new Set(pool.map(p=>p[i]))].filter(x=>x!==a)).slice(0,3);
   const q=[{k:"match",p:sh(ps).slice(0,4)}];
   sh(ps).forEach(([t,s])=>{
@@ -333,7 +366,7 @@ function build(ui){if(ui===-5)return gram();
   });
   return q;
 }
-function start(ui){LS={ui,q:build(ui),k:0,h:ui===-3?99:5,ok:0,errs:0,gain:0};show("lesson");next()}
+function start(ui,lvl){LS={ui,lvl,q:build(ui,lvl),k:0,h:isEx(ui)?99:5,ok:0,errs:0,gain:0};show("lesson");next()}
 function next(){
   if(LS.k>=LS.q.length)return fin();
   const e=LS.e=LS.q[LS.k];LS.done=false;
@@ -386,7 +419,7 @@ $("go").onclick=()=>{
   const r=chk(),e=LS.e;LS.done=true;
   document.querySelectorAll("#area .opt,#area .w,#area input").forEach(b=>b.disabled=true);
   if(r.ok){LS.ok++;LS.gain+=10;xp(10);beep(660);if(!e.r&&e.p&&S.fails[S.lang])delete S.fails[S.lang][e.p.join("|")]}
-  else{if(e.k!=="match"){LS.h--;LS.errs++;if(!e.r&&LS.ui!==-3)LS.q.push({...e,r:1});if(e.p){(S.fails[S.lang]=S.fails[S.lang]||{})[e.p.join("|")]=1;save()}}beep(200,.25)}
+  else{if(e.k!=="match"){LS.h--;LS.errs++;if(!e.r&&!isEx(LS.ui))LS.q.push({...e,r:1});if(e.p){(S.fails[S.lang]=S.fails[S.lang]||{})[e.p.join("|")]=1;save()}}beep(200,.25)}
   $("hearts").textContent=hp();
   $("fb").className="fb "+(r.ok?"ok":"no");
   $("fb").innerHTML=r.ok?"✅ ¡Correcto! +10 XP":(r.right?"❌ Respuesta correcta: <b>"+r.right+"</b>":"💔 Te quedaste sin vidas");
@@ -400,8 +433,8 @@ function fin(failed){
   boom();const acc=Math.round(LS.ok/(LS.ok+LS.errs)*100),bonus=LS.errs===0?20:0;
   if(bonus){xp(bonus);LS.gain+=bonus}
   if(S.last!==today()){S.streak=S.last===yday()?S.streak+1:1;S.last=today()}
-  if(LS.ui===-3){S.exam=S.exam||{};S.exam[S.lang]=Math.max(S.exam[S.lang]||0,acc/10)}const d=S.done[S.lang]=S.done[S.lang]||{};if(LS.ui>=0)d[LS.ui]=Math.max(d[LS.ui]||0,acc);save();
-  $("end").innerHTML=`<div class="end"><div class="big">🎉</div><h2>${LS.ui===-3?"Examen terminado · nota "+(acc/10)+"/10":"¡Lección completada!"}</h2><p>${stars(acc)} · ${acc}% de acierto · +${LS.gain} XP${bonus?" (incluye bonus perfecto)":""}<br>🔥 Racha: ${S.streak} día(s)</p><button class="btn" id="b">Continuar</button></div>`;
+  if(LS.ui===-3){S.exam=S.exam||{};S.exam[S.lang]=Math.max(S.exam[S.lang]||0,acc/10)}if(LS.ui>=0){S.lv=S.lv||{};const l=S.lv[S.lang]=S.lv[S.lang]||{};l[LS.ui]=Math.max(lvOf(LS.ui),Math.min(3,(LS.lvl||0)+1))}if(LS.ui<=-100){S.stg=S.stg||{};const g=S.stg[S.lang]=S.stg[S.lang]||{},k=-100-LS.ui;g[k]=Math.max(g[k]||0,acc)}const d=S.done[S.lang]=S.done[S.lang]||{};if(LS.ui>=0)d[LS.ui]=Math.max(d[LS.ui]||0,acc);save();
+  $("end").innerHTML=`<div class="end"><div class="big">🎉</div><h2>${LS.ui===-3?"Examen terminado · nota "+(acc/10)+"/10":LS.ui<=-100?"Examen de etapa · "+acc+"%":LS.ui>=0?"¡Lección "+((LS.lvl||0)+1)+" de 3 completada!":"¡Práctica completada!"}</h2><p>${stars(acc)} · ${acc}% de acierto · +${LS.gain} XP${bonus?" (incluye bonus perfecto)":""}<br>🔥 Racha: ${S.streak} día(s)</p><button class="btn" id="b">Continuar</button></div>`;
   $("b").onclick=home;
 }
 home();
