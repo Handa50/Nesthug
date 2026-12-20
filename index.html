@@ -56,6 +56,8 @@ input.txt{width:100%;padding:15px;font-size:19px;border:2px solid var(--line);bo
 .row{display:flex;align-items:center;gap:12px;padding:10px 12px;margin-bottom:8px;background:var(--card);border:2px solid var(--line);border-radius:16px}.row small,.muted{color:var(--muted)}.spk.sm{width:40px;height:40px;font-size:16px;flex:none}
 .badges{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.bd{padding:14px;border-radius:18px;border:2px solid var(--p);background:var(--card);text-align:center}.bd.off{opacity:.35;filter:grayscale(1);border-color:var(--line)}.bd b{display:block;margin-top:4px;font-size:14px}.bd span{font-size:36px}
 .stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stat div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;text-align:center;color:var(--muted)}.stat b{display:block;font-size:24px;color:var(--text)}
+.dchip{padding:9px 15px;border:2px solid var(--line);border-radius:22px;background:var(--card);white-space:nowrap;font-weight:700}.dchip.on{border-color:transparent;background:linear-gradient(135deg,var(--p),var(--g));color:#fff}
+.dc{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:10px}.ds{font-weight:900;font-size:18px;margin-bottom:6px;color:var(--g)}.dr{display:flex;align-items:center;gap:10px;padding:5px 0;border-top:1px solid var(--line)}.dr b{flex:1}.dr span{font-size:20px}
 .hidden{display:none}
 </style>
 </head>
@@ -328,13 +330,26 @@ let TAB="learn";
 const tabs=()=>`<div class="tabs">${[["learn","📚 Aprender"],["dic","🔎 Diccionario"],["log","🏅 Logros"]].map(t=>`<button class="tab ${TAB===t[0]?"on":""}" data-t="${t[0]}">${t[1]}</button>`).join("")}</div>`;
 const hdr=()=>`<div class="top"><div class="logo">🪺 Nesthug</div><div class="stats"><span>🔥 ${S.streak}</span><span>⭐ ${S.xp}</span></div></div><div class="langs">${Object.keys(D).map(k=>`<button class="chip ${k===S.lang?"on":""}" data-l="${k}">${D[k].f} ${D[k].n}</button>`).join("")}</div>${tabs()}`;
 const bind=()=>{document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();home()});document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{TAB=b.dataset.t;home()})};
+let IDX=null,DL="all",DN=40;
+const sayL=(t,k)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=D[k].v;speechSynthesis.speak(u)}catch(e){}};
+function idx(){
+  if(IDX)return IDX;const m=new Map();
+  for(const k in D)D[k].u.forEach(u=>pairs(u[2]).forEach(([w,s])=>{const key=norm(s);if(!m.has(key))m.set(key,{s,t:[]});const e=m.get(key);if(!e.t.some(x=>x.k===k&&x.w===w))e.t.push({k,w,u:u[0]})}));
+  return IDX=[...m.values()].sort((a,b)=>a.s.localeCompare(b.s,"es"));
+}
 function dic(q=""){
-  const all=L().u.flatMap(u=>pairs(u[2]).map(p=>[p[0],p[1],u[0]])),n=norm(q);
-  const r=(n?all.filter(p=>norm(p[0]).includes(n)||norm(p[1]).includes(n)):all).slice(0,80);
-  $("home").innerHTML=hdr()+`<input class="txt" id="sq" placeholder="Busca en ${L().n} o en español…" autocomplete="off"><p class="muted">${all.length} entradas · mostrando ${r.length}</p>`+r.map((p,i)=>`<div class="row"><button class="spk sm" data-s="${i}">🔊</button><span><b>${p[0]}</b><br><small>${p[1]} · ${p[2]}</small></span></div>`).join("");
+  const n=norm(q),I=idx(),F=x=>DL==="all"||x.k===DL;
+  const r=I.filter(e=>e.t.some(F)&&(!n||norm(e.s).includes(n)||e.t.some(x=>F(x)&&norm(x.w).includes(n))));
+  const shown=r.slice(0,DN),words=Object.values(D).reduce((a,d)=>a+d.u.reduce((b,u)=>b+u[2].split(";").length,0),0);
+  const top=hdr().replace(/<div class="langs">[\s\S]*?<\/div>(?=<div class="tabs">)/,"");
+  $("home").innerHTML=top+`<input class="txt" id="sq" placeholder="Busca en español o en cualquier idioma…" autocomplete="off"><div class="langs">${[["all","🌍","Todos"],...Object.keys(D).map(k=>[k,D[k].f,D[k].n])].map(x=>`<button class="dchip ${DL===x[0]?"on":""}" data-d="${x[0]}">${x[1]} ${x[2]}</button>`).join("")}</div><p class="muted">${words} palabras y frases · ${Object.keys(D).length} idiomas · ${r.length} resultados${DL!=="all"?" en "+D[DL].n:""}</p>`
+  +shown.map(e=>`<div class="dc"><div class="ds">${e.s}</div>${e.t.filter(F).map(x=>`<div class="dr"><span>${D[x.k].f}</span><b>${x.w}</b><button class="spk sm" data-k="${x.k}" data-w="${x.w}">🔊</button></div>`).join("")}</div>`).join("")
+  +(r.length>DN?`<button class="btn sec" id="more">Ver más (${r.length-DN})</button>`:"");
   bind();$("sq").value=q;
-  document.querySelectorAll(".row .spk").forEach(b=>b.onclick=()=>say(r[+b.dataset.s][0]));
-  $("sq").oninput=function(){const v=this.value;dic(v);const j=$("sq");j.focus();j.setSelectionRange(v.length,v.length)};
+  document.querySelectorAll(".dchip").forEach(b=>b.onclick=()=>{DL=b.dataset.d;DN=40;dic(q)});
+  document.querySelectorAll(".dr .spk").forEach(b=>b.onclick=()=>sayL(b.dataset.w,b.dataset.k));
+  if($("more"))$("more").onclick=()=>{DN+=60;dic(q)};
+  $("sq").oninput=function(){const v=this.value;DN=40;dic(v);const j=$("sq");j.focus();j.setSelectionRange(v.length,v.length)};
 }
 function logros(){
   const lv=S.lv||{},units=Object.values(lv).reduce((a,o)=>a+Object.values(o).filter(v=>v>=3).length,0),
