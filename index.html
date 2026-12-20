@@ -5,60 +5,52 @@
 <title>Nesthug – aprende idiomas</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-:root{--bg:#f6f2ff;--card:#fff;--text:#2b2340;--muted:#7a7194;--p:#7c4dff;--pd:#5b34d6;--g:#b388ff;--ok:#2fbf71;--bad:#ef4f5f;--line:#e4def5}
-@media(prefers-color-scheme:dark){:root{--bg:#171327;--card:#221c3a;--text:#f1ecff;--muted:#a79fc4;--line:#363052}}
-body[data-l="dk"]{--bg:#150a0f;--card:#25141b;--text:#fbeee8;--muted:#c4a39a;--p:#ff5a36;--pd:#c43a1e;--g:#ffb347;--line:#4a2a33}
+:root{--bg:#0c0a1a;--card:#17132b;--text:#f3efff;--muted:#a59fc4;--line:#2d2650;--ok:#34d399;--bad:#fb7185;--p:#8b5cf6;--pd:#6d28d9;--g:#38bdf8}
+body[data-l=en]{--p:#3b82f6;--pd:#1d4ed8;--g:#38bdf8}body[data-l=fr]{--p:#6366f1;--pd:#4338ca;--g:#f472b6}body[data-l=de]{--p:#f59e0b;--pd:#b45309;--g:#fbbf24}body[data-l=it]{--p:#22c55e;--pd:#15803d;--g:#f87171}body[data-l=pt]{--p:#10b981;--pd:#047857;--g:#facc15}body[data-l=ca]{--p:#ef4444;--pd:#b91c1c;--g:#fbbf24}body[data-l=eu]{--p:#16a34a;--pd:#166534;--g:#ef4444}body[data-l=nl]{--p:#f97316;--pd:#c2410c;--g:#60a5fa}body[data-l=dk]{--bg:#120708;--card:#241014;--line:#4a2229;--p:#ff5a36;--pd:#c43a1e;--g:#ffb347}body[data-l=ro]{--p:#eab308;--pd:#a16207;--g:#3b82f6}body[data-l=sv]{--p:#2563eb;--pd:#1e40af;--g:#fde047}body[data-l=eo]{--p:#22c55e;--pd:#15803d;--g:#a3e635}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .3s}
-.wrap{max-width:560px;margin:0 auto;padding:16px}
-button{font:inherit;color:inherit;cursor:pointer;transition:transform .12s,border-color .2s}
+body{margin:0;min-height:100vh;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg) radial-gradient(circle at 15% 5%,color-mix(in srgb,var(--p) 30%,transparent),transparent 45%) fixed,radial-gradient(circle at 90% 85%,color-mix(in srgb,var(--g) 24%,transparent),transparent 45%) fixed;transition:background .5s}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 20px 30px,#fffc,transparent),radial-gradient(2px 2px at 110px 120px,#fff9,transparent),radial-gradient(1.5px 1.5px at 170px 60px,#fffb,transparent),radial-gradient(1.5px 1.5px at 60px 150px,#fff8,transparent);background-size:200px 180px;animation:drift 70s linear infinite}
+@keyframes drift{to{background-position:0 180px}}
+@keyframes pop{0%{transform:scale(.9);opacity:.3}60%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+@keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+.cf{position:fixed;top:-40px;z-index:9;animation:fall 2.4s linear forwards;pointer-events:none}
+.wrap{position:relative;max-width:580px;margin:0 auto;padding:16px}
+button{font:inherit;color:inherit;cursor:pointer;transition:transform .12s,border-color .2s,box-shadow .2s}
 button:active:not(:disabled){transform:scale(.97)}
-@keyframes pop{0%{transform:scale(.92);opacity:.4}60%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;padding:14px 16px;border-radius:20px;background:linear-gradient(135deg,var(--p),var(--g));color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--p) 40%,transparent)}
-.logo{font-weight:800;font-size:21px}
-.stats{display:flex;gap:10px;font-weight:700}
-.stats span{background:#ffffff30;padding:4px 10px;border-radius:12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;padding:16px 18px;border-radius:24px;background:linear-gradient(135deg,var(--p),var(--g));color:#fff;box-shadow:0 10px 30px color-mix(in srgb,var(--p) 45%,transparent)}
+.logo{font-weight:900;font-size:22px;letter-spacing:.3px}
+.stats{display:flex;gap:8px;font-weight:800}.stats span{background:#0003;padding:5px 11px;border-radius:14px}
 .hdr{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.langs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin-bottom:6px}
-.chip{padding:9px 15px;border:2px solid var(--line);border-radius:22px;background:var(--card);white-space:nowrap;font-weight:600}
-.chip.on{border-color:transparent;background:linear-gradient(135deg,var(--p),var(--g));color:#fff;box-shadow:0 3px 10px color-mix(in srgb,var(--p) 35%,transparent)}
-.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
-.card summary{cursor:pointer}
-.card p{margin:8px 0 0;line-height:1.45}
-.bar{height:14px;background:var(--line);border-radius:8px;overflow:hidden;flex:1;margin-top:8px}
-.hdr .bar{margin:0;height:16px}
+.langs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;margin-bottom:4px}
+.chip{padding:9px 15px;border:2px solid var(--line);border-radius:22px;background:var(--card);white-space:nowrap;font-weight:700}
+.chip.on{border-color:transparent;background:linear-gradient(135deg,var(--p),var(--g));color:#fff;box-shadow:0 4px 14px color-mix(in srgb,var(--p) 50%,transparent)}
+.card{background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px);border:2px solid var(--line);border-radius:20px;padding:15px;margin-bottom:12px}
+.card summary{cursor:pointer;font-size:17px}.card p{margin:9px 0 0;line-height:1.5;color:var(--text)}
+.bar{height:14px;background:var(--line);border-radius:8px;overflow:hidden;flex:1;margin-top:8px}.hdr .bar{margin:0;height:16px}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),var(--g));border-radius:8px;transition:width .4s}
-.unit{width:calc(100% - var(--o,0px));margin-left:var(--o,0px);display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;padding:12px 14px;margin-bottom:12px}
-.unit:nth-child(4n+1){--o:18px}.unit:nth-child(4n+2){--o:36px}.unit:nth-child(4n+3){--o:18px}
-#pr,#tf,#ex,#rf{--o:0px!important;border-color:var(--p)}
-.unit:hover:not(:disabled){border-color:var(--p)}
-.unit:disabled{opacity:.45;cursor:default}
-.unit .ic{flex:none;font-size:28px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--bg),var(--card));display:grid;place-items:center;border:3px solid var(--p);box-shadow:0 3px 0 var(--pd)}
+.unit{width:calc(100% - var(--o,0px));margin-left:var(--o,0px);display:flex;align-items:center;gap:14px;text-align:left;background:color-mix(in srgb,var(--card) 90%,transparent);border:2px solid var(--line);border-bottom-width:6px;border-radius:22px;padding:12px 14px;margin-bottom:12px}
+.unit:nth-child(4n+1){--o:16px}.unit:nth-child(4n+2){--o:34px}.unit:nth-child(4n+3){--o:16px}
+#pr,#tf,#ex,#rf,#tg{--o:0px!important;border-color:var(--p);background:linear-gradient(135deg,color-mix(in srgb,var(--p) 22%,var(--card)),var(--card))}
+.unit:hover:not(:disabled){border-color:var(--p);transform:translateY(-2px)}.unit:disabled{opacity:.4;cursor:default}
+.unit .ic{flex:none;font-size:28px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--g) 40%,var(--card)),var(--card));display:grid;place-items:center;border:3px solid var(--p);box-shadow:0 4px 0 var(--pd)}
 .unit small{color:var(--muted)}
-.q{font-size:21px;font-weight:700;margin:22px 0 14px;animation:pop .3s}
-.big{font-size:32px;font-weight:800;margin:6px 0 16px;display:flex;align-items:center;gap:12px;animation:pop .3s}
-.spk{border:2px solid var(--p);background:var(--card);border-radius:50%;width:48px;height:48px;font-size:20px;box-shadow:0 3px 0 var(--pd)}
-.opts,.mt>div{display:grid;gap:10px;align-content:start}
-.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q{font-size:22px;font-weight:800;margin:22px 0 14px;animation:pop .3s}
+.big{font-size:34px;font-weight:900;margin:6px 0 16px;display:flex;align-items:center;gap:12px;animation:pop .3s}
+.spk{border:2px solid var(--p);background:var(--card);border-radius:50%;width:50px;height:50px;font-size:21px;box-shadow:0 4px 0 var(--pd)}
+.opts,.mt>div{display:grid;gap:10px;align-content:start}.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opt,.w{padding:14px;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;background:var(--card);font-size:17px;text-align:left}
 .opt:hover:not(:disabled){border-color:var(--p)}
-.opt.sel{border-color:var(--p);background:color-mix(in srgb,var(--p) 16%,var(--card))}
-.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 22%,var(--card));animation:pop .3s}
-.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 22%,var(--card))}
-.ans,.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:8px 0}
-.ans{border-bottom:2px solid var(--line);margin-bottom:12px}
-.w{padding:10px 14px;border-radius:14px}
-input.txt{width:100%;padding:15px;font-size:18px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--text)}
-input.txt:focus{outline:none;border-color:var(--p)}
-.btn{width:100%;margin-top:18px;padding:15px;border:0;border-radius:16px;background:var(--p);color:#fff;font-size:17px;font-weight:800;letter-spacing:.3px;box-shadow:0 5px 0 var(--pd)}
-.btn:disabled{background:var(--line);box-shadow:none;color:var(--muted);cursor:default}
-.btn.sec{background:transparent;color:var(--p);box-shadow:none;border:2px solid var(--line)}
-.fb{margin-top:14px;padding:14px;border-radius:14px;font-weight:700;animation:pop .25s}
-.fb.ok{background:color-mix(in srgb,var(--ok) 24%,var(--card))}
-.fb.no{background:color-mix(in srgb,var(--bad) 24%,var(--card))}
+.opt.sel{border-color:var(--p);background:color-mix(in srgb,var(--p) 22%,var(--card))}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 25%,var(--card));animation:pop .3s}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 25%,var(--card))}
+.ans,.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:8px 0}.ans{border-bottom:2px solid var(--line);margin-bottom:12px}.w{padding:10px 14px;border-radius:14px}
+input.txt{width:100%;padding:15px;font-size:19px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--text)}input.txt:focus{outline:none;border-color:var(--p)}
+.btn{width:100%;margin-top:18px;padding:16px;border:0;border-radius:18px;background:linear-gradient(135deg,var(--p),var(--g));color:#fff;font-size:17px;font-weight:900;letter-spacing:.4px;box-shadow:0 5px 0 var(--pd)}
+.btn:disabled{background:var(--line);box-shadow:none;color:var(--muted);cursor:default}.btn.sec{background:transparent;color:var(--p);box-shadow:none;border:2px solid var(--line)}
+.fb{margin-top:14px;padding:14px;border-radius:16px;font-weight:700;animation:pop .25s}
+.fb.ok{background:color-mix(in srgb,var(--ok) 26%,var(--card))}.fb.no{background:color-mix(in srgb,var(--bad) 26%,var(--card))}
 .x{background:none;border:0;font-size:22px;color:var(--muted)}
-.end{text-align:center;padding-top:30px;animation:pop .4s}
-.end .big{justify-content:center;font-size:72px}
+.end{text-align:center;padding-top:30px;animation:pop .4s}.end .big{justify-content:center;font-size:76px}
 .hidden{display:none}
 </style>
 </head>
@@ -248,6 +240,52 @@ U2.forEach(u=>{
 });
 })();
 
+/* ===== MÁS IDIOMAS ===== */
+D.ro={n:"Rumano",f:"🇷🇴",v:"ro-RO",u:[
+["Saludos","👋","Salut|Hola;La revedere|Adiós;Mulțumesc|Gracias;Vă rog|Por favor;Noapte bună|Buenas noches;Bună ziua|Buenos días"],
+["Comida","🍎","Măr|Manzana;Apă|Agua;Pâine|Pan;Lapte|Leche;Brânză|Queso;Pește|Pescado"],
+["Animales","🐶","Câine|Perro;Pisică|Gato;Pasăre|Pájaro;Cal|Caballo;Vacă|Vaca;Iepure|Conejo"],
+["Números","🔢","Unu|Uno;Doi|Dos;Trei|Tres;Patru|Cuatro;Cinci|Cinco;Șase|Seis"],
+["Frases","💬","Unde este baia?|¿Dónde está el baño?;Cât costă?|¿Cuánto cuesta?;Nu înțeleg|No entiendo;Îmi pare bine|Encantado;Te iubesc|Te quiero"]]};
+D.sv={n:"Sueco",f:"🇸🇪",v:"sv-SE",u:[
+["Saludos","👋","Hej|Hola;Hejdå|Adiós;Tack|Gracias;Snälla|Por favor;God natt|Buenas noches;God morgon|Buenos días"],
+["Comida","🍎","Äpple|Manzana;Vatten|Agua;Bröd|Pan;Mjölk|Leche;Ost|Queso;Fisk|Pescado"],
+["Animales","🐶","Hund|Perro;Katt|Gato;Fågel|Pájaro;Häst|Caballo;Ko|Vaca;Kanin|Conejo"],
+["Números","🔢","Ett|Uno;Två|Dos;Tre|Tres;Fyra|Cuatro;Fem|Cinco;Sex|Seis"],
+["Frases","💬","Jag är hungrig|Tengo hambre;Var är toaletten?|¿Dónde está el baño?;Hur mycket kostar det?|¿Cuánto cuesta?;Jag förstår inte|No entiendo;Jag älskar dig|Te quiero"]]};
+D.eo={n:"Esperanto",f:"💚",v:"eo",u:[
+["Saludos","👋","Saluton|Hola;Ĝis|Adiós;Dankon|Gracias;Bonvolu|Por favor;Bonan nokton|Buenas noches;Bonan tagon|Buenos días"],
+["Comida","🍎","Pomo|Manzana;Akvo|Agua;Pano|Pan;Lakto|Leche;Fromaĝo|Queso;Fiŝo|Pescado"],
+["Animales","🐶","Hundo|Perro;Kato|Gato;Birdo|Pájaro;Ĉevalo|Caballo;Bovino|Vaca;Kuniklo|Conejo"],
+["Números","🔢","Unu|Uno;Du|Dos;Tri|Tres;Kvar|Cuatro;Kvin|Cinco;Ses|Seis"],
+["Frases","💬","Mi malsatas|Tengo hambre;Kie estas la necesejo?|¿Dónde está el baño?;Kiom ĝi kostas?|¿Cuánto cuesta?;Mi ne komprenas|No entiendo;Mi amas vin|Te quiero"]]};
+/* ===== GRAMÁTICA POR IDIOMA ===== */
+const GRL={
+en:["<b>Orden:</b> sujeto + verbo + complemento (I eat apples).","<b>Pasado regular:</b> termina en -ed (walk → walked).","<b>Adjetivos:</b> van antes del sustantivo (a red car)."],
+fr:["<b>Género:</b> le (masculino) y la (femenino).","<b>Negación:</b> ne + verbo + pas (Je ne parle pas).","<b>Adjetivos:</b> muchos van detrás del sustantivo (une voiture rouge)."],
+de:["<b>Géneros:</b> der, die y das.","<b>Verbo:</b> el verbo conjugado va en segunda posición.","<b>Mayúsculas:</b> todos los sustantivos empiezan con mayúscula."],
+it:["<b>Artículos:</b> il, la, lo; plural i, le, gli.","<b>Sujeto:</b> se suele omitir (Parlo italiano).","<b>Negación:</b> non + verbo (Non capisco)."],
+pt:["<b>Nasales:</b> ão, ãe, õe suenan por la nariz.","<b>Negación:</b> não + verbo (Não entendo).","<b>Futuro:</b> muy parecido al español (falarei)."],
+ca:["<b>Artículos:</b> el, la, els, les.","<b>Pasado:</b> vaig + infinitivo (vaig menjar).","<b>Pronombres débiles:</b> hi y en (hi vaig)."],
+eu:["<b>Orden:</b> el verbo va al final de la frase.","<b>Género:</b> no existe el género gramatical.","<b>Casos:</b> -k marca al que hace la acción; -ri, a quién."],
+nl:["<b>Artículos:</b> de y het.","<b>Verbo:</b> va en segunda posición, como en alemán.","<b>Diminutivo:</b> se forma con -je (huis → huisje)."],
+ro:["<b>Artículo:</b> se pega al final (casă → casa).","<b>Géneros:</b> masculino, femenino y neutro.","<b>Ser:</b> a fi (eu sunt = yo soy)."],
+sv:["<b>Géneros:</b> en y ett.","<b>Verbos:</b> no cambian según la persona (jag är, du är).","<b>Artículo definido:</b> va al final (hus → huset)."],
+eo:["<b>Terminaciones:</b> sustantivo -o, adjetivo -a, adverbio -e.","<b>Plural:</b> se añade -j (kato → katoj).","<b>Verbos:</b> presente -as, pasado -is, futuro -os."]};
+function gram(){
+  const V=["Thalan","Varek","Kador","Zarth","Zakar","Mave","Thur","Darak","Kavor","Nakar","Murum","Veth","Thorin"],P=["Ar","Tar","Uth","Arak","Uthar"],N=[["Mora","Moran"],["Mira","Miran"],["Ama","Aman"],["Atho","Athon"],["Nara","Naran"]];
+  const r=a=>a[Math.random()*a.length|0],q=[];
+  for(let i=0;i<10;i++){const v=r(V),p=r(P),n=r(N),t=i%5;
+    if(t===0)q.push({k:"tr",q:"Pásalo al pasado (añade -ak al verbo)",big:p+" "+v,a:p+" "+v+"ak"});
+    else if(t===1)q.push({k:"tr",q:"Pásalo al futuro (añade -ur al verbo)",big:p+" "+v,a:p+" "+v+"ur"});
+    else if(t===2)q.push({k:"tr",q:"Hazlo negativo (nok antes del verbo)",big:p+" "+v,a:p+" nok "+v});
+    else if(t===3)q.push({k:"tr",q:"Ponlo en plural (añade -n)",big:n[0],a:n[1]});
+    else q.push({k:"tr",q:"Añade el posesivo -is al pronombre",big:p,a:p+"-is"});
+  }
+  return sh(q);
+}
+function boom(){for(let i=0;i<45;i++){const s=document.createElement("span");s.textContent=["🎉","✨","⭐","🔥","💜"][i%5];s.className="cf";s.style.cssText="left:"+Math.random()*100+"vw;animation-delay:"+Math.random()*.7+"s;font-size:"+(16+Math.random()*22)+"px";document.body.appendChild(s);setTimeout(()=>s.remove(),3300)}}
+
 /* ===== UTILIDADES ===== */
 const K="lingonest2",$=i=>document.getElementById(i);
 let S={lang:"en",xp:0,streak:0,last:"",day:"",dxp:0,done:{},fails:{}},LS,chk;
@@ -272,23 +310,24 @@ function home(){document.body.dataset.l=S.lang;
   $("home").innerHTML=`<div class="top"><div class="logo">🪺 Nesthug</div><div class="stats"><span>🔥 ${S.streak}</span><span>⭐ ${S.xp}</span></div></div>
   <div class="langs">${Object.keys(D).map(k=>`<button class="chip ${k===S.lang?"on":""}" data-l="${k}">${D[k].f} ${D[k].n}</button>`).join("")}</div>
   <div class="card"><b>Nivel ${Math.floor(S.xp/100)+1}</b> · Meta diaria: ${g}/50 XP<div class="bar"><i style="width:${g*2}%"></i></div></div>
-  ${S.lang==="dk"?`<details class="card"><summary><b>📖 Gramática de Drakthar</b></summary>${GR.map(x=>`<p>${x}</p>`).join("")}</details>`:""}<button class="unit" id="pr"><span class="ic">🎲</span><span><b>Práctica libre</b><br><small>8 ejercicios al azar con todo el vocabulario</small></span></button><button class="unit" id="tf"><span class="ic">✍️</span><span><b>Traducir frases</b><br><small>Solo frases completas de este idioma</small></span></button><button class="unit" id="ex"><span class="ic">📝</span><span><b>Examen</b><br><small>15 preguntas, sin repetir · mejor nota: ${(S.exam||{})[S.lang]||"—"}/10</small></span></button>${nf?`<button class="unit" id="rf"><span class="ic">🔁</span><span><b>Repasar fallos</b><br><small>${nf} palabra(s) por repasar</small></span></button>`:""}${L().u.map((u,i)=>{const open=i<2||dn[i-2]!==undefined;return `<button class="unit" ${open?"":"disabled"} data-i="${i}"><span class="ic">${open?u[1]:"🔒"}</span><span><b>${u[0]}</b><br><small>${dn[i]!==undefined?stars(dn[i])+" · "+dn[i]+"%":open?"Empezar":"Completa la anterior"}</small></span></button>`}).join("")}
+  <details class="card"><summary><b>📖 Gramática</b></summary>${(S.lang==="dk"?GR:GRL[S.lang]||[]).map(x=>`<p>${x}</p>`).join("")}</details>${S.lang==="dk"?`<button class="unit" id="tg"><span class="ic">🧪</span><span><b>Taller de gramática</b><br><small>Pasado, futuro, negación, plural y posesivo</small></span></button>`:""}<button class="unit" id="pr"><span class="ic">🎲</span><span><b>Práctica libre</b><br><small>8 ejercicios al azar con todo el vocabulario</small></span></button><button class="unit" id="tf"><span class="ic">✍️</span><span><b>Traducir frases</b><br><small>Solo frases completas de este idioma</small></span></button><button class="unit" id="ex"><span class="ic">📝</span><span><b>Examen</b><br><small>15 preguntas, sin repetir · mejor nota: ${(S.exam||{})[S.lang]||"—"}/10</small></span></button>${nf?`<button class="unit" id="rf"><span class="ic">🔁</span><span><b>Repasar fallos</b><br><small>${nf} palabra(s) por repasar</small></span></button>`:""}${L().u.map((u,i)=>{const open=i<2||dn[i-2]!==undefined;return `<button class="unit" ${open?"":"disabled"} data-i="${i}"><span class="ic">${open?u[1]:"🔒"}</span><span><b>${u[0]}</b><br><small>${dn[i]!==undefined?stars(dn[i])+" · "+dn[i]+"%":open?"Empezar":"Completa la anterior"}</small></span></button>`}).join("")}
   <button class="btn sec" id="rs">Reiniciar progreso</button>`;
   document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();home()});
-  document.querySelectorAll(".unit").forEach(b=>b.onclick=()=>start(+b.dataset.i));$("pr").onclick=()=>start(-1);$("tf").onclick=()=>start(-4);$("ex").onclick=()=>start(-3);if($("rf"))$("rf").onclick=()=>start(-2);
+  document.querySelectorAll(".unit").forEach(b=>b.onclick=()=>start(+b.dataset.i));$("pr").onclick=()=>start(-1);if($("tg"))$("tg").onclick=()=>start(-5);$("tf").onclick=()=>start(-4);$("ex").onclick=()=>start(-3);if($("rf"))$("rf").onclick=()=>start(-2);
   $("rs").onclick=()=>{if(confirm("¿Borrar todo tu progreso?")){S={lang:S.lang,xp:0,streak:0,last:"",day:"",dxp:0,done:{},fails:{}};save();home()}};
 }
 
 /* ===== LECCIÓN ===== */
-function build(ui){
+function build(ui){if(ui===-5)return gram();
   const pool=L().u.flatMap(u=>pairs(u[2])),ps=ui===-2?sh(Object.keys(S.fails[S.lang]||{})).slice(0,8).map(x=>x.split("|")):ui===-3?sh(pool).slice(0,15):ui===-4?sh(pool.filter(p=>p[0].split(" ").length>2)).slice(0,8):ui<0?sh(pool).slice(0,8):pairs(L().u[ui][2]);
   const dis=(a,i)=>sh([...new Set(pool.map(p=>p[i]))].filter(x=>x!==a)).slice(0,3);
   const q=[{k:"match",p:sh(ps).slice(0,4)}];
   sh(ps).forEach(([t,s])=>{
-    const ks=t.split(" ").length>2?["order","pick","tr"]:["pick","pick2","listen","tr"],k=ks[Math.random()*ks.length|0];
+    const ks=t.split(" ").length>2?["order","pick","tr","dict"]:["pick","pick2","listen","tr","dict"],k=ks[Math.random()*ks.length|0];
     q.push(k==="pick"?{k:"pick",q:"Traduce esta palabra",big:t,say:t,a:s,o:sh([s,...dis(s,1)])}
     :k==="pick2"?{k:"pick",q:"¿Cómo se dice?",big:s,a:t,o:sh([t,...dis(t,0)])}
     :k==="listen"?{k:"pick",q:"Escucha y elige el significado",say:t,a:s,auto:1,o:sh([s,...dis(s,1)])}
+    :k==="dict"?{k:"tr",q:"Dictado: escribe lo que oyes",big:"",say:t,a:t,auto:1}
     :k==="tr"?(Math.random()<.5?{k:"tr",q:"Escríbelo en español",big:t,say:t,a:s}:{k:"tr",q:"Escríbelo en "+L().n.toLowerCase(),big:s,a:t})
     :{k:"order",s,t});q[q.length-1].p=[t,s];
   });
@@ -313,7 +352,7 @@ function rTr(e){
   $("area").innerHTML=`<div class="q">${e.q}</div><div class="big">${e.big}${e.say?'<button class="spk" id="sp">🔊</button>':""}</div><input class="txt" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe aquí">`;
   const ti=$("ti");ti.focus();ti.oninput=()=>ready(ti.value.trim()!=="");
   if(e.say)$("sp").onclick=()=>say(e.say);
-  chk=()=>({ok:norm(ti.value)===norm(e.a),right:e.a});
+  if(e.auto)say(e.say);chk=()=>({ok:norm(ti.value)===norm(e.a),right:e.a});
 }
 function rOrder(e){
   let bank=sh(e.t.split(" ").map((w,i)=>({w,i}))),ans=[];
@@ -358,7 +397,7 @@ $("quit").onclick=home;
 function fin(failed){
   show("end");
   if(LS.h<=0||failed){$("end").innerHTML=`<div class="end"><div class="big">💔</div><h2>Te quedaste sin vidas</h2><p>Repasa y vuelve a intentarlo.</p><button class="btn" id="b">Volver</button></div>`;$("b").onclick=home;return}
-  const acc=Math.round(LS.ok/(LS.ok+LS.errs)*100),bonus=LS.errs===0?20:0;
+  boom();const acc=Math.round(LS.ok/(LS.ok+LS.errs)*100),bonus=LS.errs===0?20:0;
   if(bonus){xp(bonus);LS.gain+=bonus}
   if(S.last!==today()){S.streak=S.last===yday()?S.streak+1:1;S.last=today()}
   if(LS.ui===-3){S.exam=S.exam||{};S.exam[S.lang]=Math.max(S.exam[S.lang]||0,acc/10)}const d=S.done[S.lang]=S.done[S.lang]||{};if(LS.ui>=0)d[LS.ui]=Math.max(d[LS.ui]||0,acc);save();
